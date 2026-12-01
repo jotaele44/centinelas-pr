@@ -35,6 +35,11 @@ installs dependencies, later runs work offline):
 - `PRII-CENTINELAS.bat` (Windows)
 - `PRII-CENTINELAS.sh` (Linux)
 
+When setup is needed, or the app fails to start, `PRII-CENTINELAS.app` opens
+`PRII-CENTINELAS.app/Contents/Resources/first-run-setup.command` in Terminal. It runs
+`desktop/setup.py`, which shows each step, retries on Return and reopens the app
+when it is done.
+
 See [`desktop/README.md`](desktop/README.md) for details.
 
 ## Setup / Development
