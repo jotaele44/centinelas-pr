@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-03T21:56:09.744084+00:00",
+  "checked_at": "2026-12-03T22:18:20.334609+00:00",
   "last_error": "Server error '503 Service Temporarily Unavailable' for url 'https://www.fs.usda.gov/r08/elyunque/alerts'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
   "preserved_condition_count": 18,
   "status": "stale"
