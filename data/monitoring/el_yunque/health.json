@@ -1,7 +1,6 @@
 {
-  "checked_at": "2026-12-01T15:46:39.963804+00:00",
-  "condition_count": 18,
-  "state_repair_count": 0,
-  "status": "healthy",
-  "transition_count": 0
+  "checked_at": "2026-12-03T22:18:20.334609+00:00",
+  "last_error": "Server error '503 Service Temporarily Unavailable' for url 'https://www.fs.usda.gov/r08/elyunque/alerts'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/503",
+  "preserved_condition_count": 18,
+  "status": "stale"
 }
