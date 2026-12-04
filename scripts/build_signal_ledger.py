@@ -27,7 +27,7 @@ a Puerto Rico pre-officialization ledger, and both report what they dropped:
     ledger is exported with jurisdiction PR, so their items are kept only when
     the title or body names Puerto Rico (`PR_TERMS`). Every other source is
     Puerto Rico scoped by construction and is never filtered on vocabulary.
-  * Age. Items published more than `--max-age-days` ago (default 90) are not
+  * Age. Items published more than `--max-age-days` ago (default 180) are not
     emerging signals. Items dated in the FUTURE are kept: the ASG and OGPe
     listings date an entry by its bid opening or hearing, which is exactly the
     pending event this ledger exists to surface.
@@ -82,7 +82,7 @@ from centinelas.ingest.web import poll_scrape_sources  # noqa: E402
 from centinelas.models import ClassifiedItem  # noqa: E402
 
 DEFAULT_OUT = REPO_ROOT / "data" / "signals" / "live_signals.jsonl"
-DEFAULT_MAX_AGE_DAYS = 90
+DEFAULT_MAX_AGE_DAYS = 180
 
 # Accent-folded, lower-case substrings that tie an item from a `scope: global`
 # feed to Puerto Rico. Deliberately short: municipality names such as "San Juan"

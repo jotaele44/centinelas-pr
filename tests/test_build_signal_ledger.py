@@ -330,3 +330,22 @@ def test_asg_listing_source_name_matches_the_scrape_config():
     config = yaml.safe_load((REPO_ROOT / "src/centinelas/ingest/sources.yaml").read_text())
     scrape_names = {entry.get("name") for entry in config["scrape"]["sources"]}
     assert scrape_names >= bsl._ASG_LISTING_SOURCES
+
+
+def test_default_age_window_is_180_days():
+    import build_signal_ledger as bsl
+
+    now = datetime(2026, 12, 4, tzinfo=timezone.utc)
+    items = [
+        _dated("in", "DRNA — Reglamentos", "Reglamento", now - timedelta(days=180)),
+        _dated("out", "DRNA — Reglamentos", "Reglamento", now - timedelta(days=181)),
+    ]
+    assert bsl.DEFAULT_MAX_AGE_DAYS == 180
+    kept, dropped = bsl.filter_items(items, now=now)
+    assert [it.item_id for it in kept] == ["in"]
+    assert dropped["older_than_window"] == 1
+
+
+def test_refresh_workflow_states_the_age_window():
+    workflow = (REPO_ROOT / ".github/workflows/signal-ledger-refresh.yml").read_text()
+    assert "--max-age-days 180" in workflow
