@@ -61,7 +61,8 @@ requirements-desktop.txt`):
 cd frontend && npm run test:desktop-launchpad
 ```
 
-It runs in CI in the GUI Reachability E2E job. One known runtime defect is
+It runs in CI in its own workflow,
+`.github/workflows/desktop-launchpad-e2e.yml`. One known runtime defect is
 asserted rather than hidden: in Guest, the runtime dims Operator-only options
 below the WCAG contrast minimum; the test fails if any other accessibility
 violation appears.
