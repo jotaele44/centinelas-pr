@@ -1,7 +1,8 @@
 {
   "schema_version": "federation.gui-backend-contract/1.0",
   "repository": "Jotaele44/centinelas-pr",
-  "source_commit": "df623183ff32e482cfee4bce0713728f17f132e1",
+  "source_commit": "3256612bfc695affe1cda10f75bf51cc4b99eaa3",
+  "source_commit": "e0c2b01faa44b0fbe6737f08e1ac4ddba62043f3",
   "policy": {
     "require_zero_material_residue": true,
     "dimensions": [
@@ -67,7 +68,8 @@
     "frontend_evidence_files": [
       "frontend/src/App.jsx",
       "frontend/src/components/Header.jsx"
-    ]
+    ],
+    "audited_source_semantics": "source_commit identifies the last audited watched-source snapshot; contract/workflow manifestation commits are separate provenance and do not self-bind"
   },
   "devices": {
     "desktop": true,
