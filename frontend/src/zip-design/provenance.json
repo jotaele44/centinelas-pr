@@ -28,12 +28,14 @@
     "Floot server/database migration",
     "Pixel-identical archive reproduction",
     "New backend feature parity",
-    "Federation-wide certification"
+    "Federation-wide certification",
+    "The archive's fixed sidebar: AppShell now deliberately departs from it with the federation glass sidebar (translucent, hideable overlay with adjustable opacity; see useGlassSidebar.js)"
   ],
   "adapted_components": [
     "src/zip-design/tokens.css",
     "src/zip-design/adaptation.css",
     "src/zip-design/AppShell.module.css",
-    "src/zip-design/AppShell.jsx"
+    "src/zip-design/AppShell.jsx",
+    "src/zip-design/useGlassSidebar.js"
   ]
 }
