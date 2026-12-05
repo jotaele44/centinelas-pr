@@ -646,6 +646,8 @@
           "tests/test_gui_parity.py"
         ]
       }
+    },
+    {
       "id": "signal-ledger-intake-bounding",
       "classification": "internal",
       "status": "active",

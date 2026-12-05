@@ -4,6 +4,11 @@
   /* Overlay layers */
   --zip-z-overlay: 400;
 
+  /* Glass sidebar (thehub-pr docs/FEDERATION_GUI_STANDARD.md section 4.1) */
+  --zip-glass-blur: 24px;
+  --zip-glass-saturate: 1.6;
+  --zip-sidebar-opacity: 0.72;
+
   --zip-z-spotlight: 1000; /* Tutorial spotlights/guided help */
 
   /* System layers */
