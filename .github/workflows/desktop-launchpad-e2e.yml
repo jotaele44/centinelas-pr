@@ -41,12 +41,16 @@ jobs:
         working-directory: ${{ github.workspace }}
         shell: bash
         run: |
+          # uv, not plain pip: pyproject.toml resolves the shared prii-* packages
+          # through [tool.uv.sources], which pip ignores (see
+          # scripts/check_workflow_installer_semantics.py).
+          command -v uv >/dev/null 2>&1 || python -m pip install -q uv
           if [[ -f server/backend/requirements.txt ]]; then
-            python -m pip install -r server/backend/requirements.txt
+            uv pip install --system -r server/backend/requirements.txt
           else
-            python -m pip install -e ".[server]"
+            uv pip install --system -e ".[server]"
           fi
-          python -m pip install -e . -r requirements-desktop.txt
+          uv pip install --system -e . -r requirements-desktop.txt
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Launch Pad end-to-end
