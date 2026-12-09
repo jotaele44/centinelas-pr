@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-07T12:21:25.453881+00:00",
+  "checked_at": "2026-12-09T20:29:40.275927+00:00",
   "condition_count": 18,
   "state_repair_count": 0,
   "status": "healthy",
-  "transition_count": 0
+  "transition_count": 5
 }
