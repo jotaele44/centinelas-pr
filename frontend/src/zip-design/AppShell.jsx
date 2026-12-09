@@ -193,7 +193,8 @@ export const AppShell = ({ children }) => {
         </div>
       </aside>
 
-      <div className={styles.workspace}>
+      {/* Behind the full-screen mobile overlay nothing may take focus. */}
+      <div className={styles.workspace} inert={sidebar.mobile && sidebar.open}>
         <header className={styles.topbar}>
           <div className={styles.topLeft}>
             <button
