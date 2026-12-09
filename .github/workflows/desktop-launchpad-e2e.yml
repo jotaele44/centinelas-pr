@@ -41,9 +41,7 @@ jobs:
         working-directory: ${{ github.workspace }}
         shell: bash
         run: |
-          # uv, not plain pip: pyproject.toml resolves the shared prii-* packages
-          # through [tool.uv.sources], which pip ignores (see
-          # scripts/check_workflow_installer_semantics.py).
+          # uv honours [tool.uv.sources]; plain pip cannot resolve those packages.
           command -v uv >/dev/null 2>&1 || python -m pip install -q uv
           if [[ -f server/backend/requirements.txt ]]; then
             uv pip install --system -r server/backend/requirements.txt
