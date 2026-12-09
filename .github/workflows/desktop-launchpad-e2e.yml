@@ -44,7 +44,7 @@ jobs:
           # uv honours [tool.uv.sources]; plain pip cannot resolve those packages.
           command -v uv >/dev/null 2>&1 || python -m pip install -q uv
           if [[ -f server/backend/requirements.txt ]]; then
-            python -m pip install -r server/backend/requirements.txt
+            uv pip install --system -r server/backend/requirements.txt
           else
             uv pip install --system -e ".[server]"
           fi
