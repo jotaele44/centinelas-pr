@@ -14,11 +14,11 @@
     },
     "receipts": [
       {
-        "byte_count": 5518880,
+        "byte_count": 5520308,
         "content_sha256": null,
         "error": "payload_too_large",
         "http_status": 200,
-        "retrieved_at": "2026-12-08T18:26:27Z",
+        "retrieved_at": "2026-12-09T00:42:08Z",
         "state": "FAIL",
         "url": "https://www.justsecurity.org/feed/"
       },
@@ -28,47 +28,47 @@
         "content_type": "application/rss+xml; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-08T18:26:29Z",
+        "retrieved_at": "2026-12-09T00:42:10Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/tag/puerto-rico/feed/"
       },
       {
         "byte_count": 216000,
-        "content_sha256": "870334c256fb87b48225274e13f6b52e1d40550262864d8af47dc8aa42409a90",
+        "content_sha256": "551e5665e9a197a9a36c39183154884bca3284f140ef98c12a90362988ff8a17",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-08T18:26:29Z",
+        "retrieved_at": "2026-12-09T00:42:10Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/131120/podcast-us-territories/"
       },
       {
-        "byte_count": 244236,
-        "content_sha256": "427feeb11c5ab3be8006adf8eb49bf2aeb46bb8466302ae6bc4386f8162c75ad",
+        "byte_count": 243833,
+        "content_sha256": "4ce05ef435524ebf9d446efa18c4af1394388c891850a5b3acee6d2eeac411d8",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-08T18:26:29Z",
+        "retrieved_at": "2026-12-09T00:42:10Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/130478/greenland-denmark-shortcomings-us-territory/"
       },
       {
         "byte_count": 225071,
-        "content_sha256": "d41eef0f87d6b65dd00517c2f6d7a37bf731d0b7ce3a3f49022000b81b34daa5",
+        "content_sha256": "6b62f7e64829c7a24fba23430ea54af9f7f5757acedc083e337bab5990c0576a",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-08T18:26:30Z",
+        "retrieved_at": "2026-12-09T00:42:11Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/108031/more-territory-problems-greenland/"
       },
       {
         "byte_count": 220891,
-        "content_sha256": "caf0aacfd95cedb51cf1da5c26b4306f1ed92a857381e09677f5ae4e9ed66144",
+        "content_sha256": "036117086bd3daf888a29d14ab4f60c933f1e0ea0d16c9a481fafcf0f9eaa753",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-08T18:26:30Z",
+        "retrieved_at": "2026-12-09T00:42:11Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/45575/posse-comitatus-immediately-applicable-militarys-humanitarian-assistance-mission-puerto-rico/"
       }
@@ -83,7 +83,7 @@
     {
       "author_raw": "Adi Mart\u00ednez-Rom\u00e1n, Neil Weare, Tess Bridgeman",
       "byte_count": 216000,
-      "content_sha256": "5365092c142e5e0da1284fef907ea1bcfaf85a8b1399d5a24b8e8720f46aacc1",
+      "content_sha256": "18fc7a023813e6a7701c4d82efc55ad64919ec23adbe3dd721518e72056ca647",
       "content_type": "text/html; charset=UTF-8",
       "error": null,
       "http_status": 200,
@@ -91,23 +91,23 @@
       "normalized_content_sha256": "ec42b707c65c025071a1fc8c9011e6de82e0147af8fa2869f3069916dc6e0b6b",
       "published_at_raw": "2026-02-10T13:33:30+00:00",
       "result_position": 1,
-      "retrieved_at": "2026-12-08T18:26:31Z",
+      "retrieved_at": "2026-12-09T00:42:13Z",
       "state": "PASS",
       "title_raw": "Podcast: What Does it Really Means to be a U.S. Territory?",
       "url": "https://www.justsecurity.org/131120/podcast-us-territories/"
     },
     {
       "author_raw": "Neil Weare, Adi Mart\u00ednez-Rom\u00e1n",
-      "byte_count": 244236,
-      "content_sha256": "582bd8e787117b4347d8ad5319e68c3a31f13f94f32b3c71baa4bf5cfaac8ad3",
+      "byte_count": 243833,
+      "content_sha256": "c69a3c035c81d8a37d24f28efddb9198a3e8b3d5bb48ff9cfe13516be8e3dd1d",
       "content_type": "text/html; charset=UTF-8",
       "error": null,
       "http_status": 200,
       "modified_at_raw": "2026-06-29T15:42:14+00:00",
-      "normalized_content_sha256": "3cd545a1eeecaea635d3cd905c3f21351f6f92b12b83ad1671e172cc23a651af",
+      "normalized_content_sha256": "7a908e9703a9a29544dc1819b7243914f0868f59af0d465bb90329b7e867ea34",
       "published_at_raw": "2026-02-03T13:50:53+00:00",
       "result_position": 2,
-      "retrieved_at": "2026-12-08T18:26:32Z",
+      "retrieved_at": "2026-12-09T00:42:13Z",
       "state": "PASS",
       "title_raw": "The Shortcomings of Being a \u201cU.S. Territory\u201d",
       "url": "https://www.justsecurity.org/130478/greenland-denmark-shortcomings-us-territory/"
@@ -115,15 +115,15 @@
     {
       "author_raw": "Kal Raustiala",
       "byte_count": 225071,
-      "content_sha256": "2c4bfbb84503fde9bcbf0f22d97cb5df7bcf682802b72b2dc223da8120bf019e",
+      "content_sha256": "4395a117bbd193d34b949e24ba66d5870df3f06fe87ad3e6845eaec3dfb1baab",
       "content_type": "text/html; charset=UTF-8",
       "error": null,
       "http_status": 200,
       "modified_at_raw": "2026-06-25T19:35:28+00:00",
-      "normalized_content_sha256": "591aa60fc77da188e531d15f70535c917fb49302bc128fc64ecb82cd170f1468",
+      "normalized_content_sha256": "83a059f118a491449ed0d2dbf64ea50a04aed7a1482c206d32ab6862c11745f2",
       "published_at_raw": "2025-02-19T13:50:31+00:00",
       "result_position": 3,
-      "retrieved_at": "2026-12-08T18:26:32Z",
+      "retrieved_at": "2026-12-09T00:42:13Z",
       "state": "PASS",
       "title_raw": "More Territory, More Problems: Can Trump Seize Greenland?",
       "url": "https://www.justsecurity.org/108031/more-territory-problems-greenland/"
@@ -131,7 +131,7 @@
     {
       "author_raw": "Mark Nevitt",
       "byte_count": 220891,
-      "content_sha256": "741f762f7240e1f8874eba54dc9c839037a1a73ef90b4ed1470931394ec18c9c",
+      "content_sha256": "599cdd986eb066aa9817698c70511ce7736f35a360eb239184a5420ba79d3a19",
       "content_type": "text/html; charset=UTF-8",
       "error": null,
       "http_status": 200,
@@ -139,7 +139,7 @@
       "normalized_content_sha256": "67aadabfaa4fae8b373d2a5f308eff2e96ae798dbcb48a1613512e2fa870723f",
       "published_at_raw": "2017-10-03T16:53:00+00:00",
       "result_position": 4,
-      "retrieved_at": "2026-12-08T18:26:32Z",
+      "retrieved_at": "2026-12-09T00:42:13Z",
       "state": "PASS",
       "title_raw": "Why Posse Comitatus is Not Immediately Applicable to the Military\u2019s Mission in Puerto Rico",
       "url": "https://www.justsecurity.org/45575/posse-comitatus-immediately-applicable-militarys-humanitarian-assistance-mission-puerto-rico/"
@@ -153,12 +153,12 @@
     "parsed_count": 0,
     "receipts": [
       {
-        "byte_count": 5419,
-        "content_sha256": "d63c9a30d39ca551d562150fcdfc621aa463159e34261cbeaa41ee6e13a8502d",
+        "byte_count": 5409,
+        "content_sha256": "9f7307c27a900367cf2cf8406bdc207ce529b7c3fd52e3418051f29dcae75b6b",
         "content_type": "text/html; charset=UTF-8",
         "error": "HTTP 403",
         "http_status": 403,
-        "retrieved_at": "2026-12-08T18:26:31Z",
+        "retrieved_at": "2026-12-09T00:42:13Z",
         "state": "BLOCKED",
         "url": "https://www.justsecurity.org/?s=puerto%20rico"
       }
@@ -172,46 +172,46 @@
   "living_page_receipts": [
     {
       "byte_count": 186477,
-      "content_sha256": "a3bd2589303558dcc80cb6d5c17d4d877fc32711b6d5e97000c555d99979d129",
+      "content_sha256": "b757b507b008a56c4a7277cbd6960c8b7561f536e52494a87e3a710ea4eb79d0",
       "content_type": "text/html; charset=UTF-8",
       "error": null,
       "http_status": 200,
-      "retrieved_at": "2026-12-08T18:26:32Z",
+      "retrieved_at": "2026-12-09T00:42:13Z",
       "state": "PASS",
       "url": "https://www.justsecurity.org/tag/puerto-rico/"
     },
     {
-      "byte_count": 5412,
-      "content_sha256": "57fb437df91a57414e575b17183a359377072b33e16b73bc7793379d8bb729b2",
+      "byte_count": 5409,
+      "content_sha256": "7511efcdc0b19da5ec51036b289735eb7c06da84358e7f6247dc5183acb53922",
       "content_type": "text/html; charset=UTF-8",
       "error": "HTTP 403",
       "http_status": 403,
-      "retrieved_at": "2026-12-08T18:26:32Z",
+      "retrieved_at": "2026-12-09T00:42:13Z",
       "state": "BLOCKED",
       "url": "https://www.justsecurity.org/?s=puerto%20rico"
     },
     {
-      "byte_count": 472729,
-      "content_sha256": "4176f220fab4cc4e58be7333da0403d878ab447d501b397bff8b6833e20ef4f1",
+      "byte_count": 472318,
+      "content_sha256": "07655c03078899c9b3c768b5aa6744ebfe68cfc6ff09317bb3387b7b8431e9fc",
       "content_type": "text/html; charset=UTF-8",
       "error": null,
       "http_status": 200,
-      "retrieved_at": "2026-12-08T18:26:32Z",
+      "retrieved_at": "2026-12-09T00:42:14Z",
       "state": "PASS",
       "url": "https://www.justsecurity.org/124002/timeline-vessel-strikes-related-actions/"
     },
     {
-      "byte_count": 5546428,
+      "byte_count": 5543831,
       "content_sha256": null,
       "error": "payload_too_large",
       "http_status": 200,
-      "retrieved_at": "2026-12-08T18:26:33Z",
+      "retrieved_at": "2026-12-09T00:42:14Z",
       "state": "FAIL",
       "url": "https://www.justsecurity.org/107087/tracker-litigation-legal-challenges-trump-administration/"
     }
   ],
-  "recorded_at": "2026-12-08T18:26:33Z",
-  "run_id": "JUSTSEC-20261208T182627502844Z",
+  "recorded_at": "2026-12-09T00:42:14Z",
+  "run_id": "JUSTSEC-20261209T004208421989Z",
   "schema_version": "just_security_snapshot.v0.1",
   "source_id": "CENT-SRC-RSS-JUST-SECURITY",
   "tag_archive": {
@@ -223,11 +223,11 @@
     "receipts": [
       {
         "byte_count": 186477,
-        "content_sha256": "52a0a4dbfafe3953ccf8ad0d7bdff43a18b75e905b0cad2cbd0aef7697e6ce2d",
+        "content_sha256": "3958a73eb823b32eb6e52fb2447e923c28b68a9bba0b00d8e06da31601ffa3ff",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-08T18:26:31Z",
+        "retrieved_at": "2026-12-09T00:42:12Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/tag/puerto-rico/"
       }
