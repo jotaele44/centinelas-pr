@@ -109,6 +109,11 @@ def test_status_counts_the_selected_data_directory(tmp_path, monkeypatch):
 
 
 def test_status_reports_a_data_directory_outside_the_allowed_folders(tmp_path, monkeypatch):
+    # Home is always an allowed root, and on Windows runners tmp_path lies under
+    # it (C:\Users\...\AppData\Local\Temp). Point home at a sibling folder so
+    # "elsewhere" is outside home and the repository on every OS.
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path / "home"))
     monkeypatch.setenv(config.DATA_ENV_VAR, str(tmp_path / "elsewhere"))
     monkeypatch.delenv("CENTINELAS_DATA_ROOTS", raising=False)
     rows = config._launchpad_status()
