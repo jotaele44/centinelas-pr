@@ -12,6 +12,8 @@ on:
       - "frontend/**"
       - "server/backend/**"
       - "requirements-desktop.txt"
+      - "tests/test_desktop_launchpad.py"
+      - "tests/test_launchpad_declaration.py"
       - ".github/workflows/desktop-build.yml"
 
 permissions:
@@ -114,6 +116,13 @@ jobs:
           python "$PRII_TOOLING_ROOT/tools/build_program_icons.py" --repo . --check
           python "$PRII_TOOLING_ROOT/tools/validate_desktop_branding.py" --repo .
           python -m pytest "$PRII_TOOLING_ROOT/packages/prii_desktop/tests" -q
+
+      # This app's Launch Pad tests need the pinned prii-desktop, which only this
+      # job installs; everywhere else they skip. They pin which non-GET routes a
+      # guest may call, so a new route cannot go unclassified.
+      - name: This app's Launch Pad declaration and Guest guard
+        shell: bash
+        run: python -m pytest tests/test_desktop_launchpad.py tests/test_launchpad_declaration.py -q
 
       - name: Visual and accessibility smoke
         if: runner.os == 'Linux'
