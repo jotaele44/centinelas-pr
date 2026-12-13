@@ -652,6 +652,10 @@
       "tests": {
         "e2e": [
           "frontend/offline/test-offline.mjs"
+        ]
+      }
+    },
+    {
       "id": "workflow-installer-certification",
       "classification": "internal",
       "status": "active",
