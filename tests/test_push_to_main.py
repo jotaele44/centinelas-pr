@@ -1,7 +1,8 @@
 """Tests for scripts/push_to_main.sh against throwaway git repos (offline).
 
-`gh` and the docs-sync checker are replaced by stubs on PATH that record their
-arguments, so each case can assert what reached main and which status was set.
+`gh` and the two checkers (docs-sync, merge-integrity) are replaced by stubs on
+PATH that record their arguments, so each case can assert what reached main and
+which statuses were set.
 """
 
 from __future__ import annotations
@@ -54,7 +55,9 @@ def env(tmp_path: Path) -> dict:
     (bin_dir / "gh").write_text(f'#!/bin/sh\necho "$*" >> {gh_log}\n', encoding="utf-8")
     check = bin_dir / "check"
     check.write_text('#!/bin/sh\nexit "${CHECK_EXIT:-0}"\n', encoding="utf-8")
-    for exe in (bin_dir / "gh", check):
+    integrity = bin_dir / "integrity"
+    integrity.write_text('#!/bin/sh\nexit "${INTEGRITY_EXIT:-0}"\n', encoding="utf-8")
+    for exe in (bin_dir / "gh", check, integrity):
         exe.chmod(0o755)
 
     run_env = {
@@ -66,6 +69,7 @@ def env(tmp_path: Path) -> dict:
         "GITHUB_RUN_ID": "42",
         "GITHUB_WORKFLOW": "Test monitor",
         "DOCS_SYNC_CMD": str(check),
+        "MERGE_INTEGRITY_CMD": str(integrity),
     }
     return {"origin": origin, "seed": seed, "job": job, "gh_log": gh_log, "env": run_env}
 
@@ -108,10 +112,13 @@ def test_data_commit_reaches_main_with_a_success_status(env):
     assert result.returncode == 0, result.stderr
     pushed = _origin_main(env)
     assert _git(env["origin"], "show", f"{pushed}:data/state.json") == "{}"
-    [call] = _status_calls(env)
-    assert f"repos/jotaele44/centinelas-pr/statuses/{pushed}" in call
-    assert "state=success" in call and "context=docs-sync" in call
-    assert "actions/runs/42" in call
+    docs, integrity = _status_calls(env)
+    for call in (docs, integrity):
+        assert f"repos/jotaele44/centinelas-pr/statuses/{pushed}" in call
+        assert "state=success" in call
+        assert "actions/runs/42" in call
+    assert "context=docs-sync" in docs
+    assert "context=merge-integrity" in integrity
     assert "bot/test" not in _branches(env)
 
 
@@ -124,18 +131,30 @@ def test_main_moved_meanwhile_replays_the_commit_on_the_new_tip(env):
     pushed = _origin_main(env)
     assert _git(env["origin"], "rev-parse", f"{pushed}^") == other
     assert _git(env["origin"], "show", f"{pushed}:data/state.json") == "{}"
-    [call] = _status_calls(env)
-    assert f"statuses/{pushed}" in call
+    calls = _status_calls(env)
+    assert len(calls) == 2
+    assert all(f"statuses/{pushed}" in call for call in calls)
 
 
-def test_failing_check_is_recorded_and_nothing_is_pushed(env):
+@pytest.mark.parametrize(
+    ("extra", "failed"),
+    [
+        ({"CHECK_EXIT": "1"}, ["docs-sync"]),
+        ({"INTEGRITY_EXIT": "1"}, ["merge-integrity"]),
+        ({"CHECK_EXIT": "1", "INTEGRITY_EXIT": "1"}, ["docs-sync", "merge-integrity"]),
+    ],
+)
+def test_failing_check_is_recorded_and_nothing_is_pushed(env, extra, failed):
     before = _origin_main(env)
     _commit(env["job"], "data/state.json", "{}\n", "data: refresh")
-    result = _run(env, CHECK_EXIT="1")
+    result = _run(env, **extra)
     assert result.returncode == 1
     assert _origin_main(env) == before
-    [call] = _status_calls(env)
-    assert "state=failure" in call
+    docs, integrity = _status_calls(env)
+    for context, call in (("docs-sync", docs), ("merge-integrity", integrity)):
+        assert f"context={context}" in call
+        assert ("state=failure" if context in failed else "state=success") in call
+    assert " and ".join(failed) + " failed on the data commit" in result.stderr
     assert "bot/test" not in _branches(env)
 
 
