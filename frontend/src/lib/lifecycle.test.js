@@ -44,6 +44,17 @@ describe('getConfidenceBand', () => {
     expect(getConfidenceBand('not a number').tone).toBe('hold');
   });
 
+  it('calls the top band T1 only when the record\'s evidence tier is T1', () => {
+    expect(getConfidenceBand(95, 'T1').label).toBe('T1 confirmado');
+    for (const tier of ['T2', 'T3', 'T4', undefined]) {
+      const band = getConfidenceBand(97, tier);
+      expect(band.label).toBe('Confianza máxima');
+      expect(band.tone).toBe('strong');
+    }
+    // The tier never lifts a lower score into the top band.
+    expect(getConfidenceBand(94, 'T1').tone).toBe('high');
+  });
+
   it('never returns a band without a label and description', () => {
     for (const score of [0, 30, 50, 70, 85, 95]) {
       const band = getConfidenceBand(score);

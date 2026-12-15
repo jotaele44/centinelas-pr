@@ -252,6 +252,8 @@
         "components": [
           "frontend/src/api/pipelineClient.js",
           "frontend/src/components/Header.jsx",
+          "frontend/src/components/water/WaterProvenance.jsx",
+          "frontend/src/lib/provenance.js",
           "frontend/src/pages/WaterDisruption.jsx"
         ],
         "discoverability": [

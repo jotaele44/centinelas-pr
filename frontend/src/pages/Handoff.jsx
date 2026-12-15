@@ -94,7 +94,7 @@ export default function Handoff() {
                   <CardTitle className="text-lg">{item.title || "(sin título)"}</CardTitle>
                   <div className="flex flex-wrap gap-2">
                     {(item.labels || []).map((label) => <DomainBadge key={label} domain={label} />)}
-                    <ConfidenceBadge score={Math.round((item.confidence || 0) * 100)} />
+                    <ConfidenceBadge score={Math.round((item.confidence || 0) * 100)} tier={item.evidence_tier} />
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">

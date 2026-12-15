@@ -162,6 +162,8 @@ export const EN = {
   // ConfidenceBadge bands + descriptions
   "T1 confirmado": "T1 confirmed",
   "Documento primario u oficial verificable.": "Primary or verifiable official document.",
+  "Confianza máxima": "Highest confidence",
+  "Puntuación de 95 o más sin evidencia T1 registrada.": "Score of 95 or more with no T1 evidence recorded.",
   "Oficial preliminar": "Preliminary official",
   "Fuente oficial, pero aún pre-oficialización.": "Official source, but still pre-officialization.",
   "Corroborado": "Corroborated",
@@ -280,7 +282,6 @@ export const EN = {
   "Categorías que sigues": "Categories you follow",
   "Recibe un correo electrónico cuando se publique una ley en las categorías que te interesan": "Get an email when a bill is published in the categories you care about",
   "Línea de tiempo del proceso legislativo": "Legislative process timeline",
-  "Etapa actual": "Current stage",
   "Rechazada": "Rejected",
   "El proyecto no fue aprobado": "The bill was not approved",
 

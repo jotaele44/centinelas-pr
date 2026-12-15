@@ -61,7 +61,7 @@ export default function Matters() {
                     <p className="mt-2 text-sm text-muted-foreground">{matter.matter_type || "matter"} · {t(stage.label)} · {matter.matter_id}</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <ConfidenceBadge score={matter.confidence_score} />
+                    <ConfidenceBadge score={matter.confidence_score} tier={matter.evidence_tier} />
                     <HandoffStatusBadge status={handoff} />
                   </div>
                 </div>
