@@ -1,7 +1,7 @@
 {
   "schema_version": "federation.gui-backend-contract/1.0",
   "repository": "Jotaele44/centinelas-pr",
-  "source_commit": "9bbd4c243d7d51e4f8e558463559362acfe66b51",
+  "source_commit": "ad6f0252c34a677121d28da577c2b49d21993a1d",
   "policy": {
     "require_zero_material_residue": true,
     "dimensions": [
@@ -65,10 +65,9 @@
       "review_status"
     ],
     "frontend_evidence_files": [
-      "frontend/src/App.jsx",
-      "frontend/src/components/Header.jsx"
-    ],
-    "audited_source_semantics": "source_commit identifies the last audited watched-source snapshot; contract/workflow manifestation commits are separate provenance and do not self-bind"
+      "frontend/src/components/water/WaterProvenance.jsx",
+      "frontend/src/lib/provenance.js"
+    ]
   },
   "devices": {
     "desktop": true,
@@ -78,8 +77,191 @@
     "intentional_restrictions": []
   },
   "backend_only_allowlist": [],
-  "gui_only_allowlist": [],
-  "state_claims": [],
+  "gui_only_allowlist": [
+    {
+      "pattern": "^frontend/src/components/Header\\.jsx:39:unlabeled\\-control$",
+      "classification": "CLIENT_STATE",
+      "rationale": "Theme toggle. aria-label is 'Cambiar a modo claro/oscuro' (translated). toggleTheme flips React state, sets data-theme on <html> and stores the choice in localStorage. No backend call.",
+      "evidence": [
+        "frontend/src/components/Header.jsx:34",
+        "frontend/src/components/Header.jsx:39",
+        "frontend/src/lib/ThemeContext.jsx:31"
+      ]
+    },
+    {
+      "pattern": "^frontend/src/components/Header\\.jsx:54:unlabeled\\-control$",
+      "classification": "CLIENT_STATE",
+      "rationale": "Language toggle. aria-label is '<ES|EN>: Cambiar idioma'. toggleLang switches between es and en in React state and localStorage. No backend call.",
+      "evidence": [
+        "frontend/src/components/Header.jsx:51",
+        "frontend/src/components/Header.jsx:54",
+        "frontend/src/lib/LanguageContext.jsx:27"
+      ]
+    },
+    {
+      "pattern": "^frontend/src/zip\\-design/AppShell\\.jsx:81:unlabeled\\-control$",
+      "classification": "CLIENT_STATE",
+      "rationale": "Language toggle in the zip-design shell; aria-label '<ES|EN>: Change language'. Same toggleLang as the header. No backend call.",
+      "evidence": [
+        "frontend/src/zip-design/AppShell.jsx:81",
+        "frontend/src/lib/LanguageContext.jsx:27"
+      ]
+    },
+    {
+      "pattern": "^frontend/src/zip\\-design/AppShell\\.jsx:82:unlabeled\\-control$",
+      "classification": "CLIENT_STATE",
+      "rationale": "Theme toggle in the zip-design shell; aria-label 'Change theme'. Same toggleTheme as the header. No backend call.",
+      "evidence": [
+        "frontend/src/zip-design/AppShell.jsx:82",
+        "frontend/src/lib/ThemeContext.jsx:31"
+      ]
+    },
+    {
+      "pattern": "^frontend/src/components/ui/toast\\.jsx:[0-9]+:Close\\ notification$",
+      "classification": "CLIENT_STATE",
+      "rationale": "ToastClose receives its handler through props: the Toaster passes onClick={() => dismiss(id)}, which dispatches DISMISS_TOAST to the in-memory toast store and hides the toast. No backend call. toaster.test.jsx presses the named button and checks the toast leaves the screen.",
+      "evidence": [
+        "frontend/src/components/ui/toast.jsx:64",
+        "frontend/src/components/ui/toaster.jsx:29",
+        "frontend/src/components/ui/use-toast.jsx:160",
+        "frontend/src/components/ui/toaster.test.jsx:6"
+      ]
+    },
+    {
+      "pattern": "^frontend/src/zip\\-design/AppShell\\.jsx:55:unlabeled\\-control$",
+      "classification": "INTERNAL_NAVIGATION",
+      "rationale": "Sidebar links rendered from the static navItems list (/monitor, /signals, /matters, /entidades, /sources, /pipeline, /water-disruption, /handoff), all App.jsx routes. Each link's name is its translated label.",
+      "evidence": [
+        "frontend/src/zip-design/AppShell.jsx:19",
+        "frontend/src/zip-design/AppShell.jsx:55",
+        "frontend/src/App.jsx:32"
+      ]
+    },
+    {
+      "pattern": "^frontend/src/components/ProgramTimeline\\.jsx:71:unlabeled\\-control$",
+      "classification": "INTERNAL_NAVIGATION",
+      "rationale": "Timeline titles render as react-router Links to item.href. The declared hrefs (/signals, /pipeline, /matters, /handoff, /monitor) are App.jsx routes, and validRoute drops any href that is not a same-origin path. The link text is the item title.",
+      "evidence": [
+        "frontend/src/components/ProgramTimeline.jsx:71",
+        "frontend/src/components/programActivityEvent.js:5",
+        "frontend/src/components/programActivityEvent.js:28",
+        "frontend/src/pages/Dashboard.jsx:12",
+        "frontend/src/App.jsx:33"
+      ]
+    },
+    {
+      "pattern": "^frontend/src/components/ProgramTimeline\\.jsx:96:unlabeled\\-control$",
+      "classification": "INTERNAL_NAVIGATION",
+      "rationale": "Queue titles render as the same react-router Links to item.href as the timeline list; hrefs are declared App.jsx routes or dropped by validRoute.",
+      "evidence": [
+        "frontend/src/components/ProgramTimeline.jsx:96",
+        "frontend/src/components/programActivityEvent.js:28"
+      ]
+    },
+    {
+      "pattern": "^frontend/src/components/monitor/SignalCard\\.jsx:25:unlabeled\\-control$",
+      "classification": "INTERNAL_NAVIGATION",
+      "rationale": "Signal title links to /matters/<matter_id or id>, the App.jsx /matters/:id route. The link text is the signal title.",
+      "evidence": [
+        "frontend/src/components/monitor/SignalCard.jsx:25",
+        "frontend/src/App.jsx:35"
+      ]
+    },
+    {
+      "pattern": "^frontend/src/pages/SignalsTable\\.jsx:91:unlabeled\\-control$",
+      "classification": "INTERNAL_NAVIGATION",
+      "rationale": "Signal title links to /matters/<matter_id or id>, the App.jsx /matters/:id route. The link text is the signal title.",
+      "evidence": [
+        "frontend/src/pages/SignalsTable.jsx:91",
+        "frontend/src/App.jsx:35"
+      ]
+    },
+    {
+      "pattern": "^frontend/src/pages/Matters\\.jsx:57:unlabeled\\-control$",
+      "classification": "INTERNAL_NAVIGATION",
+      "rationale": "Matter title links to /matters/<matter_id or id>, the App.jsx /matters/:id route. The link text is the matter title.",
+      "evidence": [
+        "frontend/src/pages/Matters.jsx:57",
+        "frontend/src/App.jsx:35"
+      ]
+    },
+    {
+      "pattern": "^frontend/src/pages/Pipeline\\.jsx:47:unlabeled\\-control$",
+      "classification": "INTERNAL_NAVIGATION",
+      "rationale": "Pipeline card links to /pipeline/<item_id>, the App.jsx /pipeline/:itemId route. The link text includes the item title and source name.",
+      "evidence": [
+        "frontend/src/pages/Pipeline.jsx:47",
+        "frontend/src/App.jsx:41"
+      ]
+    },
+    {
+      "pattern": "^frontend/src/pages/Entities\\.jsx:63:\u00b7$",
+      "classification": "INTERNAL_NAVIGATION",
+      "rationale": "Entity card links to /entidad/<slug>, the App.jsx /entidad/:slug route. The scanner reads a '\u00b7' fragment as the label; the link's text is the entity name and type.",
+      "evidence": [
+        "frontend/src/pages/Entities.jsx:63",
+        "frontend/src/App.jsx:47"
+      ]
+    },
+    {
+      "pattern": "^frontend/src/components/water/WaterProvenance\\.jsx:[0-9]+:\\(opens\\ in\\ a\\ new\\ tab\\)$",
+      "classification": "EXTERNAL_NAVIGATION",
+      "rationale": "Each candidate's source_ref opens the published notice it was captured from, in a new tab with rel=noreferrer noopener. Only an absolute http(s) URL becomes a link (isWebUrl); anything else is shown as text, which WaterProvenance.test.jsx checks with a javascript: URL.",
+      "evidence": [
+        "frontend/src/components/water/WaterProvenance.jsx:96",
+        "frontend/src/components/water/WaterProvenance.jsx:97",
+        "frontend/src/lib/provenance.js:41",
+        "frontend/src/components/water/WaterProvenance.test.jsx:54"
+      ]
+    },
+    {
+      "pattern": "^/autores$",
+      "classification": "INTERNAL_NAVIGATION",
+      "rationale": "Back-compat redirect: <Navigate to=\"/entidades\" replace /> so old legislator links resolve to the entity list. It renders no page of its own and nothing links to it.",
+      "evidence": [
+        "frontend/src/App.jsx:48",
+        "frontend/src/App.jsx:49",
+        "docs/UI_CLEANUP_PLAN.md:45"
+      ]
+    }
+  ],
+  "state_claims": [
+    {
+      "claim_id": "centinelas-pr-claim-001",
+      "frontend_pattern": "^(?-i:LIVE)$",
+      "backend_predicate": "Not shown to users: 'LIVE' is the source value that marks program activity events read from browser storage (federation.programActivity.v1.*), as opposed to DECLARED events; validateProgramActivityEvent checks every event.",
+      "evidence": [
+        "frontend/src/components/programActivityEvent.js:3",
+        "frontend/src/components/programActivityEvent.js:58",
+        "frontend/src/components/programActivityEvent.js:67"
+      ]
+    },
+    {
+      "claim_id": "centinelas-pr-claim-002",
+      "frontend_pattern": "^T1 confirmed$",
+      "backend_predicate": "English label of the top confidence band. getConfidenceBand returns it only for a score of 95 or more on a record whose own evidence_tier is T1; any other tier, or none, gets 'Highest confidence'. Every ConfidenceBadge passes the record's evidence_tier.",
+      "evidence": [
+        "frontend/src/lib/i18n/en.js:163",
+        "frontend/src/lib/lifecycle.js:114",
+        "frontend/src/lib/lifecycle.js:117",
+        "frontend/src/lib/lifecycle.test.js:47"
+      ]
+    },
+    {
+      "claim_id": "centinelas-pr-claim-003",
+      "frontend_pattern": "^Shadow-mode evidence, candidates, delivery outbox, and provenance\\. Live alerts and production promotion remain disabled\\.$",
+      "backend_predicate": "Every outbox envelope is written with notifications_enabled=false and production_promotion_enabled=false, and GET /water-disruption/outbox reports notifications_enabled false. Delivery posts only to an https origin listed in CENTINELAS_WATER_DISRUPTION_CONSUMER_ORIGINS, with X-Shadow-Mode: true. The router has no promotion route: its POST routes are capture, dispatch, deliver and retract.",
+      "evidence": [
+        "frontend/src/pages/WaterDisruption.jsx:28",
+        "src/centinelas/water_disruption.py:212",
+        "src/centinelas/water_disruption.py:213",
+        "server/backend/water_disruption_api.py:90",
+        "server/backend/water_disruption_api.py:159",
+        "server/backend/water_disruption_api.py:187",
+        "server/backend/water_disruption_api.py:162"
+      ]
+    }
+  ],
   "runtime_evidence": {
     "data": {
       "state": "OPEN",
