@@ -43,7 +43,10 @@ describe("WaterProvenance", () => {
     expect(cells.getByText("candidate")).toBeTruthy();
     expect(cells.getByText("pending")).toBeTruthy();
     expect(cells.getByText("EVD-1")).toBeTruthy();
-    expect(cells.getByRole("link", { name: /aaa\.pr\.gov\/aviso/ }).getAttribute("href")).toBe("https://aaa.pr.gov/aviso");
+    // The row holds exactly one link; getByRole throws if there are more.
+    const link = cells.getByRole("link");
+    expect(link.getAttribute("href")).toBe("https://aaa.pr.gov/aviso");
+    expect(link.textContent).toBe("https://aaa.pr.gov/aviso (opens in a new tab)");
     expect(cells.getByTitle(HASH)).toBeTruthy();
     expect(getWaterDisruptionEvidence).toHaveBeenCalledWith("EVD-1");
   });
