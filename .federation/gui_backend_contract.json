@@ -1,7 +1,7 @@
 {
   "schema_version": "federation.gui-backend-contract/1.0",
   "repository": "Jotaele44/centinelas-pr",
-  "source_commit": "9bbd4c243d7d51e4f8e558463559362acfe66b51",
+  "source_commit": "6e3ccfbd5d9eaa8825a6b1aa2bfdc5032bdb95ca",
   "policy": {
     "require_zero_material_residue": true,
     "dimensions": [
