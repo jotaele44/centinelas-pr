@@ -16,9 +16,9 @@ const TONE_ROLE = {
   hold: "danger",
 };
 
-export default function ConfidenceBadge({ score }) {
+export default function ConfidenceBadge({ score, tier }) {
   const { t } = useLanguage();
-  const band = getConfidenceBand(score);
+  const band = getConfidenceBand(score, tier);
   const { className: fdClass, ...toneAttrs } = federationTone(TONE_ROLE[band.tone] || "neutral");
   return (
     <span className={`${fdClass} whitespace-nowrap`} title={t(band.description)} {...toneAttrs}>
