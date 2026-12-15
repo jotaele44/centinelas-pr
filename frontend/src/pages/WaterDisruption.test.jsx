@@ -6,6 +6,8 @@ import WaterDisruption from "./WaterDisruption";
 
 vi.mock("@/api/pipelineClient", () => ({
   getWaterDisruptionConsole: vi.fn(),
+  getWaterDisruptionCandidates: vi.fn().mockResolvedValue({ total: 0, items: [] }),
+  getWaterDisruptionEvidence: vi.fn(),
 }));
 
 describe("WaterDisruption", () => {

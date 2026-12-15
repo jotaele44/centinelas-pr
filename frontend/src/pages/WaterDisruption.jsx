@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Droplets, RefreshCw, Server } from "lucide-react";
 import { getWaterDisruptionConsole } from "@/api/pipelineClient";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import WaterProvenance from "@/components/water/WaterProvenance";
 
 export default function WaterDisruption() {
   const [consoleState, setConsoleState] = useState({ loading: true, available: false, url: "" });
@@ -60,6 +61,8 @@ export default function WaterDisruption() {
           </CardContent>
         </Card>
       )}
+
+      <WaterProvenance />
     </div>
   );
 }

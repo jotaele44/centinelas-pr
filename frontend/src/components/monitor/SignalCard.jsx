@@ -36,7 +36,7 @@ export default function SignalCard({ signal }) {
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <ConfidenceBadge score={signal.confidence_score} />
+            <ConfidenceBadge score={signal.confidence_score} tier={signal.evidence_tier} />
             <EvidenceTierBadge tier={signal.evidence_tier} />
             <HandoffStatusBadge status={signal.handoff_status} />
           </div>
