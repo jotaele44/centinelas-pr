@@ -19,107 +19,107 @@
         "content_type": "application/rss+xml; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:28:58Z",
+        "retrieved_at": "2026-12-15T00:48:44Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/feed/"
       },
       {
-        "byte_count": 267431,
-        "content_sha256": "b2741ca1e4e0f9dcf263f62174b93ab6a7c3e7f296d60f0d940aafb3ec7125cf",
+        "byte_count": 267603,
+        "content_sha256": "af7d0e7a37f8f5818df1d5fccbf964e84f65c5c38ada5b43a4648ae1474c3452",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:28:59Z",
+        "retrieved_at": "2026-12-15T00:48:44Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/177239/how-congress-end-trump-war-iran/"
       },
       {
         "byte_count": 235433,
-        "content_sha256": "42f6fbbced5f975ff720b279d7f02f6c796ca84b666a3a06c748e1531d2934ce",
+        "content_sha256": "913accb9eb8c61208d20f47140265ef4ff0f3e2c2264927f84fe94143a26d3bd",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:28:59Z",
+        "retrieved_at": "2026-12-15T00:48:45Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/167262/washington-taiwan-export-control-ai-chips/"
       },
       {
         "byte_count": 220416,
-        "content_sha256": "5b6e1508282082f0f9e41f5661a4ce5779505e98145014ea966b3e8afdfe3733",
+        "content_sha256": "761adceb544a3e6a167f26b004d3a19ddb2d2e91869f33cfb808f7365589c418",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:28:59Z",
+        "retrieved_at": "2026-12-15T00:48:45Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/178444/chasing-deal-russia-ukraine-war/"
       },
       {
         "byte_count": 231925,
-        "content_sha256": "a8f0ccd98875446243182a9caf374822fe5fbf1780e2cbd8ff768e56253c1629",
+        "content_sha256": "8aabdfa622918a41bb714dcd0ca7b8f89bffdf22be2e2fd9560a5b4d61985e98",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:28:59Z",
+        "retrieved_at": "2026-12-15T00:48:45Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/178661/early-edition-december-14-2026/"
       },
       {
         "byte_count": 238290,
-        "content_sha256": "d017c51ff39f635f18eb7341dcf3d19ac65af909dd883b6dbe0f9a5acaf361d2",
+        "content_sha256": "312f561fb38a9b78d4618a88fd7196406e371960b7c867cd6b89a90db5ace38c",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:28:59Z",
+        "retrieved_at": "2026-12-15T00:48:45Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/114556/collection-israel-iran-conflict/"
       },
       {
         "byte_count": 474756,
-        "content_sha256": "d02700f1eddc3576f412c97cc0b41d890fe5f55f5f499f46ac3f680f50fb944d",
+        "content_sha256": "37058858a43a70f49dafc9b01668b91b538e54504417bdf549ee889f7eea6e2b",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:28:59Z",
+        "retrieved_at": "2026-12-15T00:48:45Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/124002/timeline-vessel-strikes-related-actions/"
       },
       {
         "byte_count": 225575,
-        "content_sha256": "a1dae4c9a3d113d9cb53a72d86190d6b6febfdf181c3f5733da99c77107d03ad",
+        "content_sha256": "7bc8466516e584b5f59138c1efe984439d3f0aaad0873f77005b8d863c20f94b",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:29:00Z",
+        "retrieved_at": "2026-12-15T00:48:46Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/178367/trumps-third-country-deportations-munaf/"
       },
       {
         "byte_count": 267556,
-        "content_sha256": "8f3671c688dd120dff15c049440302bbca498135be89be47e0048a76ee59ecbb",
+        "content_sha256": "a05843151c8b006d069cbc7596873212a1b04f6cd175e3a7e9eb90955de2c4ec",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:29:00Z",
+        "retrieved_at": "2026-12-15T00:48:46Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/160761/guantanamo-dispatches/"
       },
       {
         "byte_count": 234181,
-        "content_sha256": "20af3235b70a4b428bf1edfd5a01022c9f64ae7194486c26b6badb1f0a55ce98",
+        "content_sha256": "f632b48d0a33b9a3f87f1b0a651c549efa1201bd73c080e6eb67e2a1919fe925",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:29:00Z",
+        "retrieved_at": "2026-12-15T00:48:46Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/178178/secretary-general-woman-latin-america-caribbean/"
       },
       {
         "byte_count": 252315,
-        "content_sha256": "4827fecea201151733f826a607792056a77d0169d8a4b1804534f0b9fa522634",
+        "content_sha256": "025634a1bfd12d05f8c9d8bf3ca38561fa972275d3731390f7ddef4a8f74adae",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:29:00Z",
+        "retrieved_at": "2026-12-15T00:48:46Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/167246/deprivation-and-genocide-gambia-v-myanmar/"
       },
@@ -129,47 +129,47 @@
         "content_type": "application/rss+xml; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:29:00Z",
+        "retrieved_at": "2026-12-15T00:48:46Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/tag/puerto-rico/feed/"
       },
       {
         "byte_count": 215460,
-        "content_sha256": "2e89e52f111ae79484a21677a87fdb17c2c05ac11425772dfb26c51154d5851f",
+        "content_sha256": "b853d1cedc77a4d4e9237eba451b16405081ec2c8de5b92b174a5e5e391e1704",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:29:00Z",
+        "retrieved_at": "2026-12-15T00:48:47Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/131120/podcast-us-territories/"
       },
       {
         "byte_count": 242989,
-        "content_sha256": "91f6ad01fe473c7b912ba460007b91a3438b2f8cfc746b41c64e86c47a47f3d0",
+        "content_sha256": "eb45622434a50a7fdaecd340160d55c3566ef820f7cab204167546115c302a09",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:29:01Z",
+        "retrieved_at": "2026-12-15T00:48:47Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/130478/greenland-denmark-shortcomings-us-territory/"
       },
       {
         "byte_count": 224595,
-        "content_sha256": "ffd55d8004ba4f09c24bef0f06b4e9c8681e0c936aace0d5163ca115185e6bf6",
+        "content_sha256": "cc25e70fdf5dcdbc25acad7da2552208f261146476f1bdc52711646c49f54536",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:29:01Z",
+        "retrieved_at": "2026-12-15T00:48:48Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/108031/more-territory-problems-greenland/"
       },
       {
         "byte_count": 220037,
-        "content_sha256": "a6991ef3c1f92261c881d98f92abc4dbead6569c6496b0fe2a3b90c6305437ed",
+        "content_sha256": "9c7cf8c5ef4ec3a7c3df4a74e6403ceeea88b6161a7e9885f8be31a283c7a85b",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:29:01Z",
+        "retrieved_at": "2026-12-15T00:48:48Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/45575/posse-comitatus-immediately-applicable-militarys-humanitarian-assistance-mission-puerto-rico/"
       }
@@ -184,7 +184,7 @@
     {
       "author_raw": "Adi Mart\u00ednez-Rom\u00e1n, Neil Weare, Tess Bridgeman",
       "byte_count": 215460,
-      "content_sha256": "41badacc6a22b1ccc610eac7d34756fc856bd08a73b1732061a8fe8e31c4a095",
+      "content_sha256": "38dcb9f25fd60672cf9496e5a02f21b5a93bdae8dcdbb1fd7e37de34234297b8",
       "content_type": "text/html; charset=UTF-8",
       "error": null,
       "http_status": 200,
@@ -192,7 +192,7 @@
       "normalized_content_sha256": "4c758539aea10a14fec13174e9c5bdcb3076e1b926a421ef30f36c914a07621a",
       "published_at_raw": "2026-02-10T13:33:30+00:00",
       "result_position": 1,
-      "retrieved_at": "2026-12-14T18:29:03Z",
+      "retrieved_at": "2026-12-15T00:48:49Z",
       "state": "PASS",
       "title_raw": "Podcast: What Does it Really Means to be a U.S. Territory?",
       "url": "https://www.justsecurity.org/131120/podcast-us-territories/"
@@ -200,7 +200,7 @@
     {
       "author_raw": "Neil Weare, Adi Mart\u00ednez-Rom\u00e1n",
       "byte_count": 242989,
-      "content_sha256": "887ccc5e95cbfb7ec57664d36a91c889da98ff0a64ae43ddd0536e95a1273af0",
+      "content_sha256": "da7f0bc6c250bf1250ade9c78b448ca411ace8a3f7c456bd26b5e81334b8d6f0",
       "content_type": "text/html; charset=UTF-8",
       "error": null,
       "http_status": 200,
@@ -208,7 +208,7 @@
       "normalized_content_sha256": "9be66c2d1723d44b3aec7e14d89966f40fc6d47dbc23eb9a09fbef95be92f71b",
       "published_at_raw": "2026-02-03T13:50:53+00:00",
       "result_position": 2,
-      "retrieved_at": "2026-12-14T18:29:03Z",
+      "retrieved_at": "2026-12-15T00:48:50Z",
       "state": "PASS",
       "title_raw": "The Shortcomings of Being a \u201cU.S. Territory\u201d",
       "url": "https://www.justsecurity.org/130478/greenland-denmark-shortcomings-us-territory/"
@@ -216,7 +216,7 @@
     {
       "author_raw": "Kal Raustiala",
       "byte_count": 224595,
-      "content_sha256": "4621f238a070755f6f87aab57135baeed961c95518bde1c6f217b3c75d2eec29",
+      "content_sha256": "da63be4b60e8ed242fc1122e826a61e97d817d1cb382ba171f20c1755ba091e1",
       "content_type": "text/html; charset=UTF-8",
       "error": null,
       "http_status": 200,
@@ -224,7 +224,7 @@
       "normalized_content_sha256": "9393db63d50997745c9a99e91fe6e2d5c3ab7972898cbbbed75f5560d3b52913",
       "published_at_raw": "2025-02-19T13:50:31+00:00",
       "result_position": 3,
-      "retrieved_at": "2026-12-14T18:29:03Z",
+      "retrieved_at": "2026-12-15T00:48:50Z",
       "state": "PASS",
       "title_raw": "More Territory, More Problems: Can Trump Seize Greenland?",
       "url": "https://www.justsecurity.org/108031/more-territory-problems-greenland/"
@@ -232,7 +232,7 @@
     {
       "author_raw": "Mark Nevitt",
       "byte_count": 220037,
-      "content_sha256": "c76824ff141b7baea4ee994ecdcc470043fbad88696a7092fba5b69db0896c97",
+      "content_sha256": "c18e0b0ea40eb1d52029ca3aaa55ebb7a995bce629aa8097c0dca824901f972b",
       "content_type": "text/html; charset=UTF-8",
       "error": null,
       "http_status": 200,
@@ -240,7 +240,7 @@
       "normalized_content_sha256": "9e45e4538dfe5268230b3bb4cde07a10150bfd95ac6aa9df15b65ce69facf4d2",
       "published_at_raw": "2017-10-03T16:53:00+00:00",
       "result_position": 4,
-      "retrieved_at": "2026-12-14T18:29:03Z",
+      "retrieved_at": "2026-12-15T00:48:50Z",
       "state": "PASS",
       "title_raw": "Why Posse Comitatus is Not Immediately Applicable to the Military\u2019s Mission in Puerto Rico",
       "url": "https://www.justsecurity.org/45575/posse-comitatus-immediately-applicable-militarys-humanitarian-assistance-mission-puerto-rico/"
@@ -254,12 +254,12 @@
     "parsed_count": 0,
     "receipts": [
       {
-        "byte_count": 5429,
-        "content_sha256": "95b45752149f4e3534482a503b5cad86e06704a23163819086f9ca25fb8b730c",
+        "byte_count": 5417,
+        "content_sha256": "1696c9daa91f43a3129602f47c3679b04beafcf1bb307f6deb32c16661bf67f0",
         "content_type": "text/html; charset=UTF-8",
         "error": "HTTP 403",
         "http_status": 403,
-        "retrieved_at": "2026-12-14T18:29:03Z",
+        "retrieved_at": "2026-12-15T00:48:49Z",
         "state": "BLOCKED",
         "url": "https://www.justsecurity.org/?s=puerto%20rico"
       }
@@ -273,47 +273,47 @@
   "living_page_receipts": [
     {
       "byte_count": 185699,
-      "content_sha256": "4b7cadfc9d94fb4a305f71c758a8eaedfd4173f67cc9dbe6e1276c7945924f3d",
+      "content_sha256": "78c2a8efaa3e27106af731f139bbdf70625eaaafe193c640a9ac54f9f3343142",
       "content_type": "text/html; charset=UTF-8",
       "error": null,
       "http_status": 200,
-      "retrieved_at": "2026-12-14T18:29:03Z",
+      "retrieved_at": "2026-12-15T00:48:50Z",
       "state": "PASS",
       "url": "https://www.justsecurity.org/tag/puerto-rico/"
     },
     {
-      "byte_count": 5429,
-      "content_sha256": "a8cfdbf5c7dc94b6b537ca04059a0581ec991bbef8dd188ad08b25ffcfd6f1d2",
+      "byte_count": 5417,
+      "content_sha256": "a0bd76b59833aed8c26f2b19f585b4c714a90b8c5fbde33101b1ee000423ff44",
       "content_type": "text/html; charset=UTF-8",
       "error": "HTTP 403",
       "http_status": 403,
-      "retrieved_at": "2026-12-14T18:29:03Z",
+      "retrieved_at": "2026-12-15T00:48:50Z",
       "state": "BLOCKED",
       "url": "https://www.justsecurity.org/?s=puerto%20rico"
     },
     {
       "byte_count": 474756,
-      "content_sha256": "cc8e221e6000908e1cbcc64682d33f49d2f91bd3e09f5b777ceefef784e986fd",
+      "content_sha256": "feec6ff8ad396f56749b2b852af1afc282cac65e6af21901f7ef8dd247632d8c",
       "content_type": "text/html; charset=UTF-8",
       "error": null,
       "http_status": 200,
-      "retrieved_at": "2026-12-14T18:29:03Z",
+      "retrieved_at": "2026-12-15T00:48:50Z",
       "state": "PASS",
       "url": "https://www.justsecurity.org/124002/timeline-vessel-strikes-related-actions/"
     },
     {
-      "byte_count": 759516,
-      "content_sha256": "5a2eef93593b6eae491a9f2b4defa3b347dd144829c55d53f7279fe7fc9738bd",
+      "byte_count": 759525,
+      "content_sha256": "6d07723d7510f7f5cc94276c7bf8704abe486ce7d12578548494ea492851f243",
       "content_type": "text/html; charset=UTF-8",
       "error": null,
       "http_status": 200,
-      "retrieved_at": "2026-12-14T18:29:04Z",
+      "retrieved_at": "2026-12-15T00:48:51Z",
       "state": "PASS",
       "url": "https://www.justsecurity.org/107087/tracker-litigation-legal-challenges-trump-administration/"
     }
   ],
-  "recorded_at": "2026-12-14T18:29:04Z",
-  "run_id": "JUSTSEC-20261214T182858970949Z",
+  "recorded_at": "2026-12-15T00:48:51Z",
+  "run_id": "JUSTSEC-20261215T004844349990Z",
   "schema_version": "just_security_snapshot.v0.1",
   "source_id": "CENT-SRC-RSS-JUST-SECURITY",
   "tag_archive": {
@@ -325,11 +325,11 @@
     "receipts": [
       {
         "byte_count": 185699,
-        "content_sha256": "cefc9e7f651c525fe7b9b8d713b0839c12f7e7e8d8d1308054db226e60d1824f",
+        "content_sha256": "9702ef163087eda064d3cabeff5fcb4a70a11803b3b43522c3254759b774d08b",
         "content_type": "text/html; charset=UTF-8",
         "error": null,
         "http_status": 200,
-        "retrieved_at": "2026-12-14T18:29:02Z",
+        "retrieved_at": "2026-12-15T00:48:49Z",
         "state": "PASS",
         "url": "https://www.justsecurity.org/tag/puerto-rico/"
       }
