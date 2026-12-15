@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Push a scheduled job's data commit to main with a docs-sync status on it.
+# Push a scheduled job's data commit to main with its required statuses on it.
 #
-# main requires the `docs-sync` check, and docs-sync.yml only runs on pull
-# requests, so a job's plain `git push` to main is rejected (GH013). This runs
-# the same checker on the job's own commit, records its verdict as the
-# `docs-sync` commit status, and only then pushes that commit to main. A data
-# commit that the checker would fail is never pushed.
+# main requires the `docs-sync` and `merge-integrity` checks. docs-sync.yml only
+# runs on pull requests, and a push made with the job's token starts no workflow
+# (merge-integrity.yml included), so a job's plain `git push` to main is rejected
+# (GH013). This runs both checkers on the job's own commit, records each verdict
+# as a commit status of the same name, and only then pushes that commit to main.
+# A data commit that either checker would fail is never pushed.
 #
 # Usage: scripts/push_to_main.sh NAME
 #   NAME     names the scratch branch bot/NAME the commit is staged on, so the
@@ -14,7 +15,7 @@
 # and the commit to push at HEAD, one commit on top of the checked-out
 # $GITHUB_SHA. Exits 0 when there is nothing new to push.
 #
-# DOCS_SYNC_CMD overrides the checker command (tests only).
+# DOCS_SYNC_CMD and MERGE_INTEGRITY_CMD override the checker commands (tests only).
 set -euo pipefail
 
 name="${1:?usage: push_to_main.sh NAME}"
@@ -22,6 +23,7 @@ target="${GITHUB_REF_NAME:-main}"
 scratch="bot/${name}"
 start="${GITHUB_SHA:?GITHUB_SHA is not set}"
 check_cmd="${DOCS_SYNC_CMD:-python3 tools/check_docs_sync.py}"
+integrity_cmd="${MERGE_INTEGRITY_CMD:-python3 tools/check_merge_integrity.py}"
 run_url="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is not set}/actions/runs/${GITHUB_RUN_ID:-0}"
 
 data_commit="$(git rev-parse HEAD)"
@@ -32,6 +34,16 @@ fi
 
 drop_scratch() {
   git push --quiet origin --delete "$scratch" 2>/dev/null || true
+}
+
+# post_status CONTEXT EXIT: record CONTEXT's verdict on $sha (EXIT 0 is success).
+post_status() {
+  local state=failure verdict=failed
+  if [ "$2" = 0 ]; then state=success verdict=passed; fi
+  local description="$1 $verdict on this ${GITHUB_WORKFLOW:-scheduled} commit"
+  gh api --silent -X POST "repos/$GITHUB_REPOSITORY/statuses/$sha" \
+    -f state="$state" -f context="$1" \
+    -f description="${description:0:140}" -f target_url="$run_url"
 }
 
 for attempt in 1 2 3; do
@@ -53,19 +65,18 @@ for attempt in 1 2 3; do
 
   # The status can only be set on a commit GitHub already has.
   git push --quiet --force origin "HEAD:refs/heads/$scratch"
-  if $check_cmd --base "$tip" --head "$sha"; then
-    state=success
-    description="docs-sync passed on this ${GITHUB_WORKFLOW:-scheduled} commit"
-  else
-    state=failure
-    description="docs-sync failed on this ${GITHUB_WORKFLOW:-scheduled} commit"
-  fi
-  gh api --silent -X POST "repos/$GITHUB_REPOSITORY/statuses/$sha" \
-    -f state="$state" -f context=docs-sync \
-    -f description="${description:0:140}" -f target_url="$run_url"
-  if [ "$state" != success ]; then
+  docs=0
+  $check_cmd --base "$tip" --head "$sha" || docs=1
+  post_status docs-sync "$docs"
+  integrity=0
+  $integrity_cmd || integrity=1  # checks the checkout, which is $sha
+  post_status merge-integrity "$integrity"
+  if [ "$docs" != 0 ] || [ "$integrity" != 0 ]; then
     drop_scratch
-    echo "::error::docs-sync failed on the data commit; not pushed to $target." >&2
+    failed=""
+    [ "$docs" = 0 ] || failed="docs-sync"
+    [ "$integrity" = 0 ] || failed="${failed:+$failed and }merge-integrity"
+    echo "::error::$failed failed on the data commit; not pushed to $target." >&2
     exit 1
   fi
 
