@@ -64,8 +64,10 @@ federation audit then reports `RUNTIME_RECEIPT_STALE` until it is regenerated.
 To regenerate it, commit the change first, then from `frontend/` on a clean tree
 run `npx playwright test -c runtime-receipt.playwright.config.mjs`. The reporter
 writes `.federation/runtime-receipt.json` for `HEAD`, and refuses to write one if
-the tree differs from `HEAD` in a watched or bound path. Commit the receipt on its
-own, with the contract's `source_commit` re-bound to the same commit.
+the tree differs from `HEAD` in a watched or bound path. `RUNTIME_RECEIPT_OUT`
+can name another output file, but only one inside the repository; the reporter
+writes nothing elsewhere on disk. Commit the receipt on its own, with the
+contract's `source_commit` re-bound to the same commit.
 
 ## Signals
 

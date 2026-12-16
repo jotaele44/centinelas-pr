@@ -1,8 +1,8 @@
 {
   "schema_version": "federation.gui-runtime-receipt/1.0",
   "repository": "Jotaele44/centinelas-pr",
-  "subject_commit": "0115cdf5f71ab7ae9b51564b795836b3f31d393c",
-  "generated_at": "2026-12-16T13:07:15.862Z",
+  "subject_commit": "a68b1b006dd1b6befc42323b22623f890e3b14be",
+  "generated_at": "2026-12-16T19:11:08.339Z",
   "generator": {
     "tool": "playwright",
     "version": "1.65.2",
