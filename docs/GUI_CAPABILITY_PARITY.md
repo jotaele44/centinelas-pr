@@ -42,6 +42,30 @@ unreachable behind a feature flag and include a tracking reference and expiry.
 - `tests/test_gui_parity.py` — regression tests for the detector.
 - The frontend `tests/gui-parity.spec.mjs` — manifest-driven browser reachability.
 - `.github/workflows/gui-capability-parity.yml` — PR gate and nightly audit.
+- `frontend/runtime-receipt.playwright.config.mjs` and
+  `frontend/tests/runtime-receipt.spec.mjs` — the runtime receipt run: every active route
+  against the backend, seeded from `frontend/tests/fixtures/runtime-receipt`, on
+  desktop and mobile web.
+- `.federation/runtime-receipt.json` — the committed receipt. The runtime
+  dimensions (data, identity, geometry, device) of
+  `.federation/gui_backend_contract.json` cite it, and thehub-pr's federation
+  auditor clears one only when this receipt shows it passed at a commit it is
+  still bound to.
+- `scripts/check_runtime_receipt.py` and
+  `.github/workflows/gui-runtime-receipt.yml` — rendered from thehub-pr. The job
+  re-runs the spec on every change and fails unless the fresh run matches the
+  committed receipt check for check.
+
+## Runtime receipt
+
+The receipt is bound to the commit it was generated at. A later change under the
+contract's discovery roots or the receipt's `bound_paths` makes it stale, and the
+federation audit then reports `RUNTIME_RECEIPT_STALE` until it is regenerated.
+To regenerate it, commit the change first, then from `frontend/` on a clean tree
+run `npx playwright test -c runtime-receipt.playwright.config.mjs`. The reporter
+writes `.federation/runtime-receipt.json` for `HEAD`, and refuses to write one if
+the tree differs from `HEAD` in a watched or bound path. Commit the receipt on its
+own, with the contract's `source_commit` re-bound to the same commit.
 
 ## Signals
 

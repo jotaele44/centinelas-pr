@@ -1,0 +1,438 @@
+{
+  "schema_version": "federation.gui-runtime-receipt/1.0",
+  "repository": "Jotaele44/centinelas-pr",
+  "subject_commit": "0115cdf5f71ab7ae9b51564b795836b3f31d393c",
+  "generated_at": "2026-12-16T13:07:15.862Z",
+  "generator": {
+    "tool": "playwright",
+    "version": "1.65.2",
+    "spec": "frontend/tests/runtime-receipt.spec.mjs",
+    "projects": [
+      "desktop-chromium",
+      "mobile-chromium"
+    ]
+  },
+  "run": {
+    "kind": "local"
+  },
+  "bound_paths": [
+    "frontend/index.html",
+    "frontend/package-lock.json",
+    "frontend/package.json",
+    "frontend/runtime-receipt.playwright.config.mjs",
+    "frontend/tests/fixtures/runtime-receipt",
+    "frontend/tests/runtime-receipt.spec.mjs",
+    "frontend/tests/support/runtime-receipt.mjs",
+    "frontend/vite.config.js",
+    "server/backend/requirements.txt"
+  ],
+  "dimensions": {
+    "data": {
+      "result": "PASS",
+      "checks": [
+        {
+          "id": "data:/handoff",
+          "kind": "route_backend_data",
+          "target": "/handoff",
+          "outcome": "pass",
+          "detail": "/handoff: GET /handoffs 200"
+        },
+        {
+          "id": "data:/pipeline",
+          "kind": "route_backend_data",
+          "target": "/pipeline",
+          "outcome": "pass",
+          "detail": "/pipeline: GET /items 200, GET /status 200"
+        },
+        {
+          "id": "data:/pipeline/:itemId",
+          "kind": "route_backend_data",
+          "target": "/pipeline/:itemId",
+          "outcome": "pass",
+          "detail": "/pipeline/receipt-fixture-001: GET /items/receipt-fixture-001 200"
+        },
+        {
+          "id": "data:/water-disruption",
+          "kind": "route_backend_data",
+          "target": "/water-disruption",
+          "outcome": "pass",
+          "detail": "/water-disruption: GET /water-disruption/candidates 200, GET /water-disruption/console 200"
+        },
+        {
+          "id": "data:/water-disruption/console",
+          "kind": "route_backend_data",
+          "target": "/water-disruption/console",
+          "outcome": "pass",
+          "detail": "http://127.0.0.1:8000/water-disruption/console: GET /water-disruption/console 200"
+        }
+      ]
+    },
+    "identity": {
+      "result": "PASS",
+      "checks": [
+        {
+          "id": "identity:pipeline-item",
+          "kind": "identity_round_trip",
+          "target": "/pipeline/:itemId",
+          "outcome": "pass",
+          "detail": "item_id receipt-fixture-001: list, link, URL, page and GET /items/{id} agree"
+        }
+      ]
+    },
+    "geometry": {
+      "result": "PASS",
+      "checks": [
+        {
+          "id": "geometry:/",
+          "kind": "geometry_absent",
+          "target": "/",
+          "outcome": "pass",
+          "detail": "/: no map surface in 1 frame(s)"
+        },
+        {
+          "id": "geometry:/dashboard",
+          "kind": "geometry_absent",
+          "target": "/dashboard",
+          "outcome": "pass",
+          "detail": "/dashboard: no map surface in 1 frame(s)"
+        },
+        {
+          "id": "geometry:/entidad/:slug",
+          "kind": "geometry_absent",
+          "target": "/entidad/:slug",
+          "outcome": "pass",
+          "detail": "/entidad/agencia-demostrativa: no map surface in 1 frame(s)"
+        },
+        {
+          "id": "geometry:/entidades",
+          "kind": "geometry_absent",
+          "target": "/entidades",
+          "outcome": "pass",
+          "detail": "/entidades: no map surface in 1 frame(s)"
+        },
+        {
+          "id": "geometry:/handoff",
+          "kind": "geometry_absent",
+          "target": "/handoff",
+          "outcome": "pass",
+          "detail": "/handoff: no map surface in 1 frame(s)"
+        },
+        {
+          "id": "geometry:/matters",
+          "kind": "geometry_absent",
+          "target": "/matters",
+          "outcome": "pass",
+          "detail": "/matters: no map surface in 1 frame(s)"
+        },
+        {
+          "id": "geometry:/matters/:id",
+          "kind": "geometry_absent",
+          "target": "/matters/:id",
+          "outcome": "pass",
+          "detail": "/matters/PR-PUBLIC_PROJECT-20260629-proyecto-de-modernizacion-energetica-anunciado-p: no map surface in 1 frame(s)"
+        },
+        {
+          "id": "geometry:/monitor",
+          "kind": "geometry_absent",
+          "target": "/monitor",
+          "outcome": "pass",
+          "detail": "/monitor: no map surface in 1 frame(s)"
+        },
+        {
+          "id": "geometry:/pipeline",
+          "kind": "geometry_absent",
+          "target": "/pipeline",
+          "outcome": "pass",
+          "detail": "/pipeline: no map surface in 1 frame(s)"
+        },
+        {
+          "id": "geometry:/pipeline/:itemId",
+          "kind": "geometry_absent",
+          "target": "/pipeline/:itemId",
+          "outcome": "pass",
+          "detail": "/pipeline/receipt-fixture-001: no map surface in 1 frame(s)"
+        },
+        {
+          "id": "geometry:/signals",
+          "kind": "geometry_absent",
+          "target": "/signals",
+          "outcome": "pass",
+          "detail": "/signals: no map surface in 1 frame(s)"
+        },
+        {
+          "id": "geometry:/sources",
+          "kind": "geometry_absent",
+          "target": "/sources",
+          "outcome": "pass",
+          "detail": "/sources: no map surface in 1 frame(s)"
+        },
+        {
+          "id": "geometry:/tabla",
+          "kind": "geometry_absent",
+          "target": "/tabla",
+          "outcome": "pass",
+          "detail": "/tabla: no map surface in 1 frame(s)"
+        },
+        {
+          "id": "geometry:/water-disruption",
+          "kind": "geometry_absent",
+          "target": "/water-disruption",
+          "outcome": "pass",
+          "detail": "/water-disruption: no map surface in 2 frame(s)"
+        },
+        {
+          "id": "geometry:/water-disruption/console",
+          "kind": "geometry_absent",
+          "target": "/water-disruption/console",
+          "outcome": "pass",
+          "detail": "http://127.0.0.1:8000/water-disruption/console: no map surface in 1 frame(s)"
+        }
+      ]
+    },
+    "device": {
+      "result": "PASS",
+      "checks": [
+        {
+          "id": "device:desktop:/",
+          "kind": "device_route",
+          "target": "/",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/ at 1280x900: no backend request"
+        },
+        {
+          "id": "device:desktop:/dashboard",
+          "kind": "device_route",
+          "target": "/dashboard",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/dashboard at 1280x900: no backend request"
+        },
+        {
+          "id": "device:desktop:/entidad/:slug",
+          "kind": "device_route",
+          "target": "/entidad/:slug",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/entidad/agencia-demostrativa at 1280x900: no backend request"
+        },
+        {
+          "id": "device:desktop:/entidades",
+          "kind": "device_route",
+          "target": "/entidades",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/entidades at 1280x900: no backend request"
+        },
+        {
+          "id": "device:desktop:/handoff",
+          "kind": "device_route",
+          "target": "/handoff",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/handoff at 1280x900: GET /handoffs 200"
+        },
+        {
+          "id": "device:desktop:/matters",
+          "kind": "device_route",
+          "target": "/matters",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/matters at 1280x900: no backend request"
+        },
+        {
+          "id": "device:desktop:/matters/:id",
+          "kind": "device_route",
+          "target": "/matters/:id",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/matters/PR-PUBLIC_PROJECT-20260629-proyecto-de-modernizacion-energetica-anunciado-p at 1280x900: no backend request"
+        },
+        {
+          "id": "device:desktop:/monitor",
+          "kind": "device_route",
+          "target": "/monitor",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/monitor at 1280x900: no backend request"
+        },
+        {
+          "id": "device:desktop:/pipeline",
+          "kind": "device_route",
+          "target": "/pipeline",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/pipeline at 1280x900: GET /items 200, GET /status 200"
+        },
+        {
+          "id": "device:desktop:/pipeline/:itemId",
+          "kind": "device_route",
+          "target": "/pipeline/:itemId",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/pipeline/receipt-fixture-001 at 1280x900: GET /items/receipt-fixture-001 200"
+        },
+        {
+          "id": "device:desktop:/signals",
+          "kind": "device_route",
+          "target": "/signals",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/signals at 1280x900: no backend request"
+        },
+        {
+          "id": "device:desktop:/sources",
+          "kind": "device_route",
+          "target": "/sources",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/sources at 1280x900: no backend request"
+        },
+        {
+          "id": "device:desktop:/tabla",
+          "kind": "device_route",
+          "target": "/tabla",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/tabla at 1280x900: no backend request"
+        },
+        {
+          "id": "device:desktop:/water-disruption",
+          "kind": "device_route",
+          "target": "/water-disruption",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "/water-disruption at 1280x900: GET /water-disruption/candidates 200, GET /water-disruption/console 200"
+        },
+        {
+          "id": "device:desktop:/water-disruption/console",
+          "kind": "device_route",
+          "target": "/water-disruption/console",
+          "device": "desktop",
+          "outcome": "pass",
+          "detail": "http://127.0.0.1:8000/water-disruption/console at 1280x900: GET /water-disruption/console 200"
+        },
+        {
+          "id": "device:mobile_web:/",
+          "kind": "device_route",
+          "target": "/",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/ at 390x844: no backend request"
+        },
+        {
+          "id": "device:mobile_web:/dashboard",
+          "kind": "device_route",
+          "target": "/dashboard",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/dashboard at 390x844: no backend request"
+        },
+        {
+          "id": "device:mobile_web:/entidad/:slug",
+          "kind": "device_route",
+          "target": "/entidad/:slug",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/entidad/agencia-demostrativa at 390x844: no backend request"
+        },
+        {
+          "id": "device:mobile_web:/entidades",
+          "kind": "device_route",
+          "target": "/entidades",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/entidades at 390x844: no backend request"
+        },
+        {
+          "id": "device:mobile_web:/handoff",
+          "kind": "device_route",
+          "target": "/handoff",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/handoff at 390x844: GET /handoffs 200"
+        },
+        {
+          "id": "device:mobile_web:/matters",
+          "kind": "device_route",
+          "target": "/matters",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/matters at 390x844: no backend request"
+        },
+        {
+          "id": "device:mobile_web:/matters/:id",
+          "kind": "device_route",
+          "target": "/matters/:id",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/matters/PR-PUBLIC_PROJECT-20260629-proyecto-de-modernizacion-energetica-anunciado-p at 390x844: no backend request"
+        },
+        {
+          "id": "device:mobile_web:/monitor",
+          "kind": "device_route",
+          "target": "/monitor",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/monitor at 390x844: no backend request"
+        },
+        {
+          "id": "device:mobile_web:/pipeline",
+          "kind": "device_route",
+          "target": "/pipeline",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/pipeline at 390x844: GET /items 200, GET /status 200"
+        },
+        {
+          "id": "device:mobile_web:/pipeline/:itemId",
+          "kind": "device_route",
+          "target": "/pipeline/:itemId",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/pipeline/receipt-fixture-001 at 390x844: GET /items/receipt-fixture-001 200"
+        },
+        {
+          "id": "device:mobile_web:/signals",
+          "kind": "device_route",
+          "target": "/signals",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/signals at 390x844: no backend request"
+        },
+        {
+          "id": "device:mobile_web:/sources",
+          "kind": "device_route",
+          "target": "/sources",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/sources at 390x844: no backend request"
+        },
+        {
+          "id": "device:mobile_web:/tabla",
+          "kind": "device_route",
+          "target": "/tabla",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/tabla at 390x844: no backend request"
+        },
+        {
+          "id": "device:mobile_web:/water-disruption",
+          "kind": "device_route",
+          "target": "/water-disruption",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "/water-disruption at 390x844: GET /water-disruption/candidates 200, GET /water-disruption/console 200"
+        },
+        {
+          "id": "device:mobile_web:/water-disruption/console",
+          "kind": "device_route",
+          "target": "/water-disruption/console",
+          "device": "mobile_web",
+          "outcome": "pass",
+          "detail": "http://127.0.0.1:8000/water-disruption/console at 390x844: GET /water-disruption/console 200"
+        }
+      ]
+    }
+  }
+}
