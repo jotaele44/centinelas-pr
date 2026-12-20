@@ -149,7 +149,7 @@ def keyword_classify(text: str) -> list[DomainLabel]:
 
 
 # ── Water/utility sub-taxonomy ────────────────────────────────────────────────
-# The six DomainLabels stay coarse (ENVIRONMENTAL routes to aguayluz-pr). This
+# The seven routed DomainLabels stay coarse (ENVIRONMENTAL routes to aguayluz-pr). This
 # finer layer tags *which* water/utility beat a signal is about, so aguayluz can
 # recognize a PRASA boil-water notice vs. a reservoir/drought vs. a grid outage
 # instead of treating every ENVIRONMENTAL item as generic climate news. Emitted

@@ -105,7 +105,7 @@ export default function Pipeline() {
           <Radar className="h-7 w-7 text-primary" aria-hidden="true" /> Pipeline
         </h1>
         <p className="mt-3 max-w-3xl text-muted-foreground">
-          {t("Contenido en línea clasificado en seis dominios y despachado a los repositorios de la federación correspondientes. Cada item también se registra en thehub-pr sin importar la clasificación.")}
+          {t("Contenido en línea clasificado en siete dominios y despachado a los repositorios de la federación correspondientes. Cada item también se registra en thehub-pr sin importar la clasificación.")}
         </p>
         <div className="mt-4 flex flex-wrap gap-4 text-sm text-muted-foreground">
           <span>{t("Clasificados:")} <strong className="text-foreground">{status.classified ?? "…"}</strong></span>
