@@ -1,7 +1,6 @@
 {
-  "checked_at": "2026-12-19T21:25:35.117549+00:00",
-  "condition_count": 21,
-  "state_repair_count": 0,
-  "status": "healthy",
-  "transition_count": 0
+  "checked_at": "2026-12-20T14:17:25.425254+00:00",
+  "last_error": "The read operation timed out",
+  "preserved_condition_count": 21,
+  "status": "stale"
 }
