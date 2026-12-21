@@ -119,8 +119,8 @@ export const EN = {
 
   // Pipeline
   "Admisión universal": "Universal intake",
-  "Contenido en línea clasificado en seis dominios y despachado a los repositorios de la federación correspondientes. Cada item también se registra en thehub-pr sin importar la clasificación.":
-    "Online content classified across six domains and dispatched to the corresponding federation repositories. Every item is also logged to thehub-pr regardless of classification.",
+  "Contenido en línea clasificado en siete dominios y despachado a los repositorios de la federación correspondientes. Cada item también se registra en thehub-pr sin importar la clasificación.":
+    "Online content classified across seven domains and dispatched to the corresponding federation repositories. Every item is also logged to thehub-pr regardless of classification.",
   "Clasificados:": "Classified:",
   "Despachados:": "Dispatched:",
   "En cola:": "Queue:",
