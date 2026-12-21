@@ -26,8 +26,8 @@
 //   outputFile   where to write, relative to the repository root
 //                (default .federation/runtime-receipt.json); the environment
 //                variable RUNTIME_RECEIPT_OUT overrides it. Either way the path
-//                must resolve inside the repository: the reporter writes
-//                nothing anywhere else on disk.
+//                must resolve inside the repository, with symlinks followed:
+//                the reporter writes nothing anywhere else on disk.
 //   boundPaths   paths, beyond the contract's discovery roots, whose content the
 //                observations depend on: the spec, this config, this helper, the
 //                seed data, the frontend lockfile. Relative to the repository
@@ -114,6 +114,28 @@ function canonical(item) {
 
 function normalise(paths) {
   return [...new Set(paths.map(canonical).filter((item) => item !== null))].sort();
+}
+
+// Where a write to `file` really lands once symlinks are followed: the deepest
+// part of the path that exists, resolved, with the missing rest appended (a
+// write creates that rest as plain directories and a plain file). A link that
+// points nowhere still exists, so it is resolved, not skipped. null when the
+// existing part cannot be resolved: a dangling or looping link, or a file
+// where a directory should be.
+function landing(file) {
+  try {
+    const missing = [];
+    let probe = file;
+    while (!fs.lstatSync(probe, { throwIfNoEntry: false })) {
+      const parent = path.dirname(probe);
+      if (parent === probe) return null;
+      missing.unshift(path.basename(probe));
+      probe = parent;
+    }
+    return path.join(fs.realpathSync(probe), ...missing);
+  } catch {
+    return null;
+  }
 }
 
 export default class RuntimeReceiptReporter {
@@ -256,6 +278,15 @@ export default class RuntimeReceiptReporter {
     // repository, never a path elsewhere on disk.
     if (!output.startsWith(this.root + path.sep)) {
       console.error(`runtime receipt: not written\n  - the output path must be inside the repository: ${target}`);
+      return { status: "failed" };
+    }
+    // path.resolve() does not follow symlinks, so a linked directory on the way,
+    // or an existing link at the output path, could still send the write
+    // elsewhere. Follow them and compare where the file really lands.
+    const landed = landing(output);
+    if (!landed?.startsWith(fs.realpathSync(this.root) + path.sep)) {
+      const reason = landed ? `a symlink leads outside the repository, to ${landed}` : "a symlink on it cannot be resolved";
+      console.error(`runtime receipt: not written\n  - the output path must be inside the repository: ${target}: ${reason}`);
       return { status: "failed" };
     }
     const receipt = this.receipt();
