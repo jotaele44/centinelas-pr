@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T15:40:39.146398+00:00",
+  "checked_at": "2026-12-24T15:56:02.332423+00:00",
   "last_error": "Client error '403 Forbidden' for url 'https://www.fs.usda.gov/r08/elyunque/alerts'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
   "preserved_condition_count": 21,
   "status": "stale"
