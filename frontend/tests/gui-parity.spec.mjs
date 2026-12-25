@@ -109,11 +109,19 @@ test("dashboard program timeline filter, sort, and search controls work", async 
   const all = timeline.getByRole("button", { name: "ALL", exact: true });
   const blocked = timeline.getByRole("button", { name: "BLOCKED", exact: true });
   await expect(all).toHaveClass(/bg-primary\/10/);
-  await blocked.click();
+  await expect(all).toHaveAttribute("aria-pressed", "true");
+  await expect(blocked).toHaveAttribute("aria-pressed", "false");
+  await blocked.focus();
+  await page.keyboard.press("Space");
   await expect(blocked).toHaveClass(/bg-primary\/10/);
   await expect(all).not.toHaveClass(/bg-primary\/10/);
+  await expect(blocked).toHaveAttribute("aria-pressed", "true");
+  await expect(all).toHaveAttribute("aria-pressed", "false");
+  await expect(timeline.getByRole("button", { pressed: true })).toHaveCount(1);
   await all.click();
   await expect(all).toHaveClass(/bg-primary\/10/);
+  await expect(all).toHaveAttribute("aria-pressed", "true");
+  await expect(blocked).toHaveAttribute("aria-pressed", "false");
 
   const sort = timeline.getByRole("button", { name: /Priority|Name/ });
   await expect(sort).toHaveText(/Priority/);
@@ -129,4 +137,19 @@ test("dashboard program timeline filter, sort, and search controls work", async 
   await expect(empty).toBeHidden();
 
   expect(pageErrors).toEqual([]);
+});
+
+test("mobile timeline phase filter exposes keyboard-selected state", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/dashboard", { waitUntil: "domcontentloaded" });
+  const timeline = page.getByRole("region", { name: "Program timeline and upcoming work" });
+  const all = timeline.getByRole("button", { name: "ALL", pressed: true });
+  const blocked = timeline.getByRole("button", { name: "BLOCKED", pressed: false });
+  await expect(all).toBeVisible();
+  await blocked.focus();
+  await page.keyboard.press("Space");
+  await expect(timeline.getByRole("button", { name: "BLOCKED", pressed: true })).toBeVisible();
+  await expect(timeline.getByRole("button", { name: "ALL", pressed: false })).toHaveCount(1);
+  await expect(timeline.getByRole("button", { pressed: true })).toHaveCount(1);
+  await expect(timeline.getByText("No timeline items match this filter.")).toBeHidden();
 });
