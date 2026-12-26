@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {EN} from '../src/lib/i18n/en.js';
+const header=readFileSync(new URL('../src/components/Header.jsx',import.meta.url),'utf8');const app=readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8');const lang=readFileSync(new URL('../src/lib/LanguageContext.jsx',import.meta.url),'utf8');
+test('the existing Home link retains its authorized entry guard, route, and title',()=>{assert.match(header,/<Link to="\/" onClick=\{permitHomeEntry\}[^>]*aria-label=\{t\("Inicio de Centinelas"\)\}>/);assert.match(header,/>Centinelas<\/span>/);assert.match(app,/<Route path="\/" element=\{<Home \/>\}/);});
+test('Home link is labeled in English without changing the Spanish canonical label',()=>{assert.match(lang,/lang === "en" \? EN\[es\] \?\? es : es/);assert.equal(EN['Inicio de Centinelas'],'Centinelas Home');});

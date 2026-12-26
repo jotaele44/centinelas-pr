@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import { useTheme } from "@/lib/ThemeContext";
 import { useLanguage } from "@/lib/LanguageContext";
+import { permitHomeEntry } from "@/lib/homeEntryGuard";
+import brandMark from "@/assets/icon-64.png?inline";
 import styles from "./AppShell.module.css";
 
 const navItems = [
@@ -36,11 +38,11 @@ export const AppShell = ({ children }) => {
   return (
     <div className={`zip-surface ${styles.shell}`}>
       <aside className={styles.sidebar}>
-        {/* No aria-label: the link's name is its visible text, so speech control
-            ("click Centinelas") matches what is on screen. */}
-        <Link to="/" className={styles.brand}>
+        {/* Keep the visible program name in both localized accessible names;
+            the existing Home entry permit is required for an explicit return. */}
+        <Link to="/" onClick={permitHomeEntry} className={styles.brand} aria-label={t("Centinelas Home", "Inicio de Centinelas")}>
           <div className={styles.brandMark} aria-hidden="true">
-            <RadioTower size={18} />
+            <img src={brandMark} alt="" width="32" height="32" />
           </div>
           <div>
             <div className={styles.brandName}>CENTINELAS</div>

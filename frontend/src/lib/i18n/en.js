@@ -12,6 +12,7 @@ export const EN = {
   "Interrupciones de agua": "Water disruptions",
   "Handoff": "Handoff",
   "Señal temprana → MoneySweep": "Early signal → MoneySweep",
+  "Inicio de Centinelas": "Centinelas Home",
   "Navegación principal": "Main navigation",
   "Navegación móvil": "Mobile navigation",
   "Abrir navegación": "Open navigation",
