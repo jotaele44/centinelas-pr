@@ -50,7 +50,7 @@ export default function ProgramTimeline({ items, producerId }) {
           <div className="grid gap-3 border-b p-4">
             <div className="flex gap-2 overflow-x-auto pb-1">
               {["ALL", "NOW", "NEXT", "QUEUED", "BLOCKED"].map((value) => (
-                <button key={value} type="button" onClick={() => setFilter(value)} className={`min-h-9 rounded-lg border px-3 font-mono text-[11px] font-semibold ${filter === value ? "border-primary/60 bg-primary/10 text-foreground" : "text-muted-foreground"}`}>
+                <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)} className={`min-h-9 rounded-lg border px-3 font-mono text-[11px] font-semibold ${filter === value ? "border-primary/60 bg-primary/10 text-foreground" : "text-muted-foreground"}`}>
                   {value}
                 </button>
               ))}
