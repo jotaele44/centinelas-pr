@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const shell=readFileSync(new URL('../src/zip-design/AppShell.jsx',import.meta.url),'utf8');
 const layout=readFileSync(new URL('../src/components/Layout.jsx',import.meta.url),'utf8');
-test('active AppShell brand link uses the existing one-shot Home entry permit and localized name',()=>{
+test('active AppShell brand link uses the existing one-shot Home entry permit and keeps its visible text as the name',()=>{
  assert.match(layout,/<AppShell>/);
  assert.match(shell,/import \{ permitHomeEntry \} from "@\/lib\/homeEntryGuard"/);
- assert.match(shell,/<Link to="\/" onClick=\{permitHomeEntry\}[^>]*aria-label=\{t\("Centinelas Home", "Inicio de Centinelas"\)\}/);
+ assert.match(shell,/<Link to="\/" onClick=\{permitHomeEntry\}[^>]*title=\{t\("Centinelas Home", "Inicio de Centinelas"\)\}/);
+ assert.doesNotMatch(shell,/className=\{styles\.brand\}[^>]*aria-label/);
 });
 test('the existing application icon becomes the accessible Home link artwork',()=>{
  assert.match(shell,/import brandMark from "@\/assets\/icon-64.png\?inline"/);
