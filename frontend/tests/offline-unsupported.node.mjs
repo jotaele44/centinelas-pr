@@ -1,14 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-import vm from 'node:vm';
-const script=readFileSync(new URL('../offline/offline-client.js',import.meta.url),'utf8').replace('import.meta.url','"http://fixture.invalid/offline-client.js"');
-test('unsupported context stays explicitly not ready and pageshow/online/offline never throw',()=>{
+test('unsupported context stays explicitly not ready and pageshow/online/offline never throw',async t=>{
  const listeners={},status={setAttribute(){},style:{},dataset:{},isConnected:false};
  const document={createElement:()=>status,querySelector:()=>null,body:{prepend(){}},documentElement:{dataset:{}}};
  const window={isSecureContext:false,addEventListener:(name,fn)=>{listeners[name]=fn}};
- const navigator={onLine:true};
- vm.runInNewContext(script,{URL,document,window,navigator,MutationObserver:class{observe(){}}});
+ const stubs={document,window,navigator:{onLine:true},MutationObserver:class{observe(){}}};
+ // Node defines some of these (navigator) as getters, so replace the property itself.
+ for(const [name,value] of Object.entries(stubs)){
+  const original=Object.getOwnPropertyDescriptor(globalThis,name);
+  Object.defineProperty(globalThis,name,{value,configurable:true,writable:true});
+  t.after(()=>original?Object.defineProperty(globalThis,name,original):delete globalThis[name]);
+ }
+ await import('../offline/offline-client.js');
  assert.equal(document.documentElement.dataset.offlineShellReady,'false');
  assert.match(document.documentElement.dataset.offlineShellError,/unsupported/);
  for(const event of ['pageshow','online','offline'])assert.doesNotThrow(listeners[event],event);
