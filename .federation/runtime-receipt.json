@@ -1,11 +1,11 @@
 {
   "schema_version": "federation.gui-runtime-receipt/1.0",
   "repository": "Jotaele44/centinelas-pr",
-  "subject_commit": "3da47480c12d752a6c06a0a1db30165b872d9658",
-  "generated_at": "2026-12-22T00:09:06.270Z",
+  "subject_commit": "d91d69dcbaa6b5057630cc5687c3c024bbeda98e",
+  "generated_at": "2026-12-26T01:52:04.741Z",
   "generator": {
     "tool": "playwright",
-    "version": "1.65.2",
+    "version": "1.66.1",
     "spec": "frontend/tests/runtime-receipt.spec.mjs",
     "projects": [
       "desktop-chromium",
@@ -13,7 +13,8 @@
     ]
   },
   "run": {
-    "kind": "local"
+    "kind": "ci",
+    "url": "https://github.com/jotaele44/centinelas-pr/actions/runs/51879719701"
   },
   "bound_paths": [
     "frontend/index.html",
