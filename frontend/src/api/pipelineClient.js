@@ -57,6 +57,9 @@ export const getWaterDisruptionConsole = async () => {
     return { available: false, url };
   }
 };
+export const getWaterDisruptionCandidates = () => getJSON("/water-disruption/candidates", null);
+export const getWaterDisruptionEvidence = (evidenceId) =>
+  getJSON(`/water-disruption/evidence/${encodeURIComponent(evidenceId)}`, null);
 export const createHandoff = (itemId, targets, options = {}) =>
   postJSON(`/handoffs/${encodeURIComponent(itemId)}`, {
     targets,

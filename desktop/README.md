@@ -43,7 +43,7 @@ Guest mode keeps a shared desktop tidy. It does not stop someone who can already
 run programs under your account.
 
 `requirements-desktop.txt` pins a `prii-desktop` that includes the Launch Pad
-(0.3.0). If you set the app up before that pin moved, run
+(0.4.0). If you set the app up before that pin moved, run
 `python desktop/setup.py --force` once to install the newer runtime.
 
 The Launch Pad is registered as `desktop-launch-pad` in
@@ -61,7 +61,14 @@ requirements-desktop.txt`):
 cd frontend && npm run test:desktop-launchpad
 ```
 
-It runs in CI in its own workflow,
+Every POST the backend serves changes state, so `LAUNCHPAD["guest_guard"]`
+allows a guest none of them. `tests/test_desktop_launchpad.py` pins that: it
+counts every non-GET route in `server/backend` and fails until a new one is
+classified as a write or as a read-only route a guest may call. It needs the
+pinned `prii-desktop`, so it skips in ordinary test runs and runs in
+`desktop-build`.
+
+The end-to-end test runs in CI in its own workflow,
 `.github/workflows/desktop-launchpad-e2e.yml`. One known runtime defect is
 asserted rather than hidden: in Guest, the runtime dims Operator-only options
 below the WCAG contrast minimum; the test fails if any other accessibility

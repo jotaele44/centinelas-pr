@@ -65,7 +65,7 @@ export default function MatterDetail() {
             <p className="mt-2 break-all text-sm text-muted-foreground">{matter.matter_id}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <ConfidenceBadge score={matter.confidence_score} />
+            <ConfidenceBadge score={matter.confidence_score} tier={matter.evidence_tier} />
             <HandoffStatusBadge status={handoffStatus} />
           </div>
         </div>

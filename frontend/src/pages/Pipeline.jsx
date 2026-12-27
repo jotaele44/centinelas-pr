@@ -59,7 +59,7 @@ function PipelineItemCard({ item }) {
         {(item.labels || []).map((label) => (
           <DomainBadge key={label} domain={label} />
         ))}
-        <ConfidenceBadge score={pct} />
+        <ConfidenceBadge score={pct} tier={item.evidence_tier} />
         <EvidenceTierBadge tier={item.evidence_tier} />
       </div>
       <div className="mt-3">
@@ -154,7 +154,7 @@ export default function Pipeline() {
           <code className="font-mono text-xs">centinelas run</code> {t("para poblarlo.")}
         </p>
       ) : (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {items.map((item) => (
             <PipelineItemCard key={item.item_id} item={item} />
           ))}

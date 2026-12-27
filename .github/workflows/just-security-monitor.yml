@@ -16,7 +16,8 @@ on:
 
 permissions:
   contents: write
-  # scripts/push_to_main.sh records docs-sync on the data commit before pushing it.
+  # scripts/push_to_main.sh records docs-sync and merge-integrity on the data commit
+  # before pushing it.
   statuses: write
 
 concurrency:

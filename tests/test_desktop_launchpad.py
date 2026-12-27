@@ -41,17 +41,42 @@ def test_start_pages_are_real_routes():
         assert f'path="{page.route}"' in routes, page.route
 
 
-def test_a_guest_is_allowed_no_post_because_every_post_writes():
-    spec = _spec()
-    assert spec.guest_allow == ()
+# Every non-GET route the backend serves, with its router prefix applied. Each
+# changes state or calls out (handoff receipts, pipeline runs, water-disruption
+# evidence, dispatch, delivery, retraction), so a guest is allowed none of them.
+WRITES = [
+    ("POST", "/handoffs/{item_id}"),
+    ("POST", "/run"),
+    ("POST", "/water-disruption/capture"),
+    ("POST", "/water-disruption/candidates/{candidate_id}/dispatch"),
+    ("POST", "/water-disruption/outbox/{outbox_id}/deliver"),
+    ("POST", "/water-disruption/candidates/{candidate_id}/retract"),
+]
+
+
+def test_every_non_get_route_is_classified():
+    """A new non-GET route anywhere in server/backend fails here until classified.
+
+    A read-only one (search, filter, query, export download) needs an allow entry
+    in LAUNCHPAD["guest_guard"] and a test below; a write only needs adding to
+    WRITES.
+    """
+    backend = ROOT / "server" / "backend"
     sources = "\n".join(
-        (ROOT / "server/backend" / name).read_text()
-        for name in ("main.py", "water_disruption_api.py")
+        path.read_text() for path in sorted(backend.rglob("*.py")) if "tests" not in path.parts
     )
-    writes = re.findall(r"@(?:app|router)\.(post|put|patch|delete)\(", sources)
-    # A new non-GET route must be classified: a read-only one needs an allow
-    # entry, otherwise this count is simply updated.
-    assert writes == ["post"] * 6, writes
+    declared = re.findall(r"@\w+\.(post|put|patch|delete|api_route)\(", sources)
+    assert sorted(declared) == sorted(m.lower() for m, _ in WRITES), declared
+    assert "add_api_route(" not in sources
+
+
+def test_a_guest_is_allowed_no_post_because_every_post_writes(monkeypatch):
+    assert _spec().guest_allow == ()
+    guard = launchpad.GuestGuard(None, _spec().guest_allow)
+    monkeypatch.setenv(launchpad.ACCESS_MODE_ENV, "guest")
+    for method, path in WRITES:
+        assert not guard.allowed(method, re.sub(r"\{[^}]+\}", "x", path)), path
+    assert guard.allowed("GET", "/signals")
 
 
 def test_options_bind_variables_the_code_reads():
@@ -84,6 +109,11 @@ def test_status_counts_the_selected_data_directory(tmp_path, monkeypatch):
 
 
 def test_status_reports_a_data_directory_outside_the_allowed_folders(tmp_path, monkeypatch):
+    # Home is always an allowed root, and on Windows runners tmp_path lies under
+    # it (C:\Users\...\AppData\Local\Temp). Point home at a sibling folder so
+    # "elsewhere" is outside home and the repository on every OS.
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path / "home"))
     monkeypatch.setenv(config.DATA_ENV_VAR, str(tmp_path / "elsewhere"))
     monkeypatch.delenv("CENTINELAS_DATA_ROOTS", raising=False)
     rows = config._launchpad_status()

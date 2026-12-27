@@ -13,7 +13,8 @@ on:
 
 permissions:
   contents: write
-  # scripts/push_to_main.sh records docs-sync on the data commit before pushing it.
+  # scripts/push_to_main.sh records docs-sync and merge-integrity on the data commit
+  # before pushing it.
   statuses: write
 
 concurrency:
@@ -41,7 +42,7 @@ jobs:
         # All three intake layers (RSS, Federal Register, listing scrapers) with a
         # per-source cap, so the DRNA/OGPe/JP/EPA permit sources are not crowded
         # out by high-volume news feeds polled earlier.
-        run: python scripts/build_signal_ledger.py --per-source 10 --limit 300
+        run: python scripts/build_signal_ledger.py --per-source 10 --limit 300 --max-age-days 180
       - name: Gate on the production export
         run: >-
           python scripts/federation_export.py

@@ -95,7 +95,7 @@ export default function SignalsTable() {
                     <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{signal.signal_type || "signal"}</td>
                     <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{signal.beat || t("sin beat")}</td>
                     <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{t(stage.label)}</td>
-                    <td className="px-4 py-3 whitespace-nowrap"><ConfidenceBadge score={signal.confidence_score} /></td>
+                    <td className="px-4 py-3 whitespace-nowrap"><ConfidenceBadge score={signal.confidence_score} tier={signal.evidence_tier} /></td>
                     <td className="px-4 py-3 whitespace-nowrap"><HandoffStatusBadge status={signal.handoff_status} /></td>
                     <td className="px-4 py-3 whitespace-nowrap text-muted-foreground">{formatDate(signal.captured_at || signal.published_at, locale)}</td>
                   </tr>

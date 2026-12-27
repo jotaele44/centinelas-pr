@@ -330,3 +330,71 @@ def test_asg_listing_source_name_matches_the_scrape_config():
     config = yaml.safe_load((REPO_ROOT / "src/centinelas/ingest/sources.yaml").read_text())
     scrape_names = {entry.get("name") for entry in config["scrape"]["sources"]}
     assert scrape_names >= bsl._ASG_LISTING_SOURCES
+
+
+def test_default_age_window_is_180_days():
+    import build_signal_ledger as bsl
+
+    now = datetime(2026, 12, 4, tzinfo=timezone.utc)
+    items = [
+        _dated("in", "DRNA — Reglamentos", "Reglamento", now - timedelta(days=180)),
+        _dated("out", "DRNA — Reglamentos", "Reglamento", now - timedelta(days=181)),
+    ]
+    assert bsl.DEFAULT_MAX_AGE_DAYS == 180
+    kept, dropped = bsl.filter_items(items, now=now)
+    assert [it.item_id for it in kept] == ["in"]
+    assert dropped["older_than_window"] == 1
+
+
+def test_refresh_workflow_states_the_age_window():
+    workflow = (REPO_ROOT / ".github/workflows/signal-ledger-refresh.yml").read_text()
+    assert "--max-age-days 180" in workflow
+
+
+# --- matters grouped on official identifiers (issue #242) -------------------------
+
+
+@pytest.mark.parametrize(
+    ("title", "key"),
+    [
+        # Real titles from the live ledger.
+        ("27J-07773 — Subasta Formal — PRIDCO", "asg_bid:27J-07773"),
+        ("26J-16246-R1 — Subasta Informal — DEPARTAMENTO DE CORRECCION", "asg_bid:26J-16246"),
+        ("2020-348910-CUB-012822", "ogpe_case:2020-348910-CUB-012822"),
+        ("JPE-2020-073- Tercera Extensión", "jp_case:JPE-2020-073"),
+        ("JPI-13-02-2026", "jp_case:JPI-13-02-2026"),
+        ("JP-ZIT-17-72 (Primera extensión)", "jp_case:JP-ZIT-17-72"),
+        ("Casa Castañer Wastewater Treatment Plant — PR0024333 — Draft", "npdes_permit:PR0024333"),
+        # No official identifier: no grouping, whatever the wording.
+        ("La economía continuará creciendo", None),
+        ("October 9, 2026", None),
+    ],
+)
+def test_matter_key_recognises_official_identifiers(title, key):
+    import build_signal_ledger as bsl
+
+    assert bsl._matter_key(title) == key
+
+
+def test_same_identifier_shares_a_matter_across_sources_and_revisions():
+    import build_signal_ledger as bsl
+
+    bid = bsl._matter_id_for("a1", "26J-16246 — Subasta Informal — DCR")
+    revision = bsl._matter_id_for("b2", "26J-16246-R1 — Subasta Informal — DCR")
+    mentioned = bsl._matter_id_for("c3", "Aviso", "Referencia a la subasta 26J-16246 de ASG")
+    assert bid == revision == mentioned
+    assert bid != bsl._matter_id_for("d4", "26J-16247 — Subasta Informal — DCR")
+
+
+def test_no_identifier_keeps_one_matter_per_signal():
+    import build_signal_ledger as bsl
+
+    assert bsl._matter_id_for("abc", "Junta de Planificación promueve datos") == "CENT-MAT-abc"
+    # Look-alike names never group without an identifier.
+    assert bsl._matter_id_for("x1", "Subasta de PRIDCO") != bsl._matter_id_for("x2", "Subasta de PRIDCO")
+
+
+def test_identifier_kinds_never_collide():
+    import build_signal_ledger as bsl
+
+    assert bsl._matter_id_for("1", "PR0024333") != bsl._matter_id_for("2", "27J-0024333")

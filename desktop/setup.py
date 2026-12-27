@@ -25,24 +25,23 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import os
 import platform
 import re
 import shutil
-import ssl
 import subprocess
 import sys
-import tarfile
 import tempfile
 import threading
 import time
-import urllib.error
-import urllib.request
-import venv
-import zipfile
 from pathlib import Path
+
+# ssl, tarfile, urllib, venv and zipfile are imported inside the functions that
+# use them: only first-time setup needs them, and importing them up front added
+# about 0.1-0.15 s to every launch.
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -61,6 +60,11 @@ CONSTRAINTS = REPO_ROOT / "constraints-desktop.txt"
 EXIT_NEEDS_TERMINAL = 75
 # A start that survives this long was a working start, not an install problem.
 STARTED_AFTER_SECONDS = 120
+# Windows has no signal exits. This NTSTATUS is how a process ends when its
+# console is closed, on Ctrl+C, at logoff or at shutdown (Python reports an
+# uncaught KeyboardInterrupt the same way); other statuses above 128, such as
+# 0xC0000005 (access violation), are crashes.
+WINDOWS_CONTROL_C_EXIT = 0xC000013A
 
 LANGUAGES = ("en", "es")
 PREFERENCE_KEYS = ("language", "window", "data_home", "check_on_start")
@@ -132,6 +136,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         "err.node_list": "The Node.js release list could not be read.",
         "err.archive": "The Node.js archive contains an unexpected entry: {name}",
         "err.no_dist": "The dashboard build did not produce {path}.",
+        "err.modules_busy": "Another program is using the dashboard's files in {path}. Close any running copy of the dashboard or other setup window, then try again.",
+        "note.clean_modules": "A leftover dashboard install was in the way. Clearing it and trying once more.",
         "err.no_frontend": "This app's configuration names no dashboard folder (FRONTEND_DIR / DIST_DIR).",
         "help.description": "Set up and start {app}.",
         "help.launch": "start the app after making sure it is set up",
@@ -185,6 +191,8 @@ MESSAGES: dict[str, dict[str, str]] = {
         "err.node_list": "No se pudo leer la lista de versiones de Node.js.",
         "err.archive": "El archivo de Node.js contiene una entrada inesperada: {name}",
         "err.no_dist": "La construcción del panel no produjo {path}.",
+        "err.modules_busy": "Otro programa está usando los archivos del panel en {path}. Cierre cualquier copia del panel u otra ventana de instalación en uso y vuelva a intentar.",
+        "note.clean_modules": "Una instalación anterior del panel estorbaba. Se está limpiando para intentar una vez más.",
         "err.no_frontend": "La configuración de esta aplicación no indica la carpeta del panel (FRONTEND_DIR / DIST_DIR).",
         "help.description": "Instala e inicia {app}.",
         "help.launch": "inicia la aplicación tras comprobar que está instalada",
@@ -220,18 +228,34 @@ class PythonTooOld(SetupError):
 # ── Places on disk ───────────────────────────────────────────────────────────
 
 
+def _env_dir(name: str, *, expand_user: bool = False) -> Path | None:
+    """The directory environment variable `name` gives, or None to use the default.
+
+    Only a non-empty absolute path counts, normalised so it holds no `..` steps.
+    The XDG Base Directory spec says to ignore a relative XDG_* value, and a
+    relative value anywhere would put logs or preferences under whichever
+    directory the launcher happened to start in.
+    """
+    value = os.environ.get(name, "").strip()
+    if expand_user:
+        value = os.path.expanduser(value)
+    if not value or not os.path.isabs(value):
+        return None
+    return Path(os.path.normpath(value))
+
+
 def log_dir() -> Path:
-    override = os.environ.get("PRII_LOG_DIR", "").strip()
+    override = _env_dir("PRII_LOG_DIR", expand_user=True)
     if override:
-        base = Path(override)
+        base = override
     elif sys.platform == "darwin":
         base = Path.home() / "Library" / "Logs" / "PRII" / APP_KEY
     elif os.name == "nt":
-        local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
-        base = Path(local) / "PRII" / APP_KEY / "Logs"
+        local = _env_dir("LOCALAPPDATA") or Path.home() / "AppData" / "Local"
+        base = local / "PRII" / APP_KEY / "Logs"
     else:
-        state = os.environ.get("XDG_STATE_HOME") or str(Path.home() / ".local" / "state")
-        base = Path(state) / "prii" / APP_KEY
+        state = _env_dir("XDG_STATE_HOME") or Path.home() / ".local" / "state"
+        base = state / "prii" / APP_KEY
     try:
         base.mkdir(parents=True, exist_ok=True)
     except OSError:
@@ -243,11 +267,11 @@ def prefs_path() -> Path:
     if sys.platform == "darwin":
         base = Path.home() / "Library" / "Application Support" / "PRII" / APP_KEY
     elif os.name == "nt":
-        roaming = os.environ.get("APPDATA") or str(Path.home() / "AppData" / "Roaming")
-        base = Path(roaming) / "PRII" / APP_KEY
+        roaming = _env_dir("APPDATA") or Path.home() / "AppData" / "Roaming"
+        base = roaming / "PRII" / APP_KEY
     else:
-        cfg = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
-        base = Path(cfg) / "prii" / APP_KEY
+        cfg = _env_dir("XDG_CONFIG_HOME") or Path.home() / ".config"
+        base = cfg / "prii" / APP_KEY
     return base / "launcher.json"
 
 
@@ -302,7 +326,7 @@ def system_language() -> str | None:
             )
             candidates.append(out.stdout.strip())
         except (OSError, subprocess.SubprocessError):
-            pass
+            pass  # best-effort: fall back to the locale variables below
     elif os.name == "nt":
         try:
             import ctypes
@@ -345,10 +369,8 @@ class Console:
         self.quiet = quiet
         self.total = 0
         self.number = 0
-        try:
+        with contextlib.suppress(OSError):
             log_file.write_text("", encoding="utf-8")
-        except OSError:
-            pass
 
     def say(self, text: str = "") -> None:
         self.log(text)
@@ -360,7 +382,7 @@ class Console:
             with self.log_file.open("a", encoding="utf-8") as fh:
                 fh.write(text + "\n")
         except OSError:
-            pass
+            pass  # an unwritable log file must not stop setup
 
     def tail(self, lines: int = 15) -> list[str]:
         try:
@@ -497,6 +519,8 @@ def git_is_usable() -> bool:
 def setup_python(console: Console) -> None:
     console.step("step.python")
     if not venv_is_usable():
+        import venv
+
         venv.EnvBuilder(with_pip=True, clear=True).create(VENV_DIR)
     py = str(venv_python())
     console.run([py, "-m", "pip", "install", "--upgrade", "pip", "--quiet"],
@@ -600,10 +624,13 @@ def node_archive_name(version: str, system: str | None = None,
 def _download(url: str, dest: Path) -> None:
     """Fetch url to dest. Falls back to curl when Python has no CA certificates
     (a stock python.org install on macOS until its certificate step is run)."""
+    import ssl
+    import urllib.error
+    import urllib.request
+
     try:
-        with urllib.request.urlopen(url, timeout=120) as response:
-            with dest.open("wb") as out:
-                shutil.copyfileobj(response, out)
+        with urllib.request.urlopen(url, timeout=120) as response, dest.open("wb") as out:
+            shutil.copyfileobj(response, out)
         return
     except (urllib.error.URLError, ssl.SSLError, OSError):
         curl = shutil.which("curl")
@@ -630,6 +657,8 @@ def _extract_tar(archive: Path, dest: Path) -> None:
     Entries are written by hand rather than with tarfile.extract(), so nothing
     is created at a path that was not checked.
     """
+    import tarfile
+
     root = Path(os.path.abspath(dest))
     root.mkdir(parents=True, exist_ok=True)
     with tarfile.open(archive) as tf:
@@ -657,6 +686,8 @@ def _extract_tar(archive: Path, dest: Path) -> None:
 
 
 def _extract_zip(archive: Path, dest: Path) -> None:
+    import zipfile
+
     root = Path(os.path.abspath(dest))
     with zipfile.ZipFile(archive) as zf:
         for name in zf.namelist():
@@ -718,6 +749,42 @@ def resolve_npm(console: Console | None = None) -> tuple[str, Path | None]:
     return found, bin_dir
 
 
+def clear_node_modules(console: Console, modules: Path) -> bool:
+    """Remove a dashboard node_modules that npm could not; True once it is gone.
+
+    An install that was interrupted leaves folders npm then fails to delete
+    (ENOTEMPTY), and it fails the same way on every later run.
+    """
+    for attempt in range(1, 4):
+        shutil.rmtree(modules, ignore_errors=True)
+        if not modules.exists():
+            console.log(f"removed {modules} (attempt {attempt})")
+            return True
+        time.sleep(1)
+    console.log(f"could not remove {modules}")
+    return False
+
+
+def install_frontend_packages(console: Console, npm: str, env: dict[str, str]) -> None:
+    """Install the dashboard's packages, clearing a broken node_modules once."""
+    assert FRONTEND_DIR is not None
+    lock = FRONTEND_DIR / "package-lock.json"
+    cmd = [npm, "ci" if lock.exists() else "install", "--no-audit", "--no-fund"]
+    modules = FRONTEND_DIR / "node_modules"
+    try:
+        console.run(cmd, cwd=FRONTEND_DIR, env=env, what=t("step.dashboard"))
+        return
+    except SetupError:
+        # With no node_modules there is nothing of ours to repair: the cause is
+        # the network or the packages, and running it again would not help.
+        if not modules.exists():
+            raise
+    console.say(t("note.clean_modules"))
+    if not clear_node_modules(console, modules):
+        raise SetupError(t("err.modules_busy", path=modules))
+    console.run(cmd, cwd=FRONTEND_DIR, env=env, what=t("step.dashboard"))
+
+
 def build_frontend(console: Console) -> None:
     if FRONTEND_DIR is None or DIST_DIR is None:
         raise SetupError(t("err.no_frontend"))
@@ -734,9 +801,7 @@ def build_frontend(console: Console) -> None:
     env.update({str(k): str(v) for k, v in setting("EXTRA_BUILD_ENV", {}).items()})
 
     console.step("step.dashboard")
-    lock = FRONTEND_DIR / "package-lock.json"
-    console.run([npm, "ci" if lock.exists() else "install", "--no-audit", "--no-fund"],
-                cwd=FRONTEND_DIR, env=env, what=t("step.dashboard"))
+    install_frontend_packages(console, npm, env)
     console.run([npm, "run", "build"], cwd=FRONTEND_DIR, env=env, what=t("step.dashboard"))
     if not (DIST_DIR / "index.html").is_file():
         raise SetupError(t("err.no_dist", path=DIST_DIR / "index.html"))
@@ -831,7 +896,7 @@ def open_url(url: str) -> None:
         else:
             subprocess.run(["xdg-open", url], capture_output=True, timeout=30)
     except (OSError, subprocess.SubprocessError):
-        pass
+        pass  # opening a browser is best-effort; setup goes on without it
 
 
 def reset() -> None:
@@ -873,11 +938,14 @@ def launch_once(app_args: list[str], launch_log: Path, *, show: bool) -> tuple[i
     return code, time.monotonic() - started
 
 
-def start_failed(code: int, seconds: float) -> bool:
+def start_failed(code: int, seconds: float, *, windows: bool = os.name == "nt") -> bool:
     """A clean exit, being killed by a signal (force quit, logout), or stopping
-    after it had been running for a while is not a failed start."""
+    after it had been running for a while is not a failed start. On Windows,
+    a native crash also exits above 128, so only a closed console counts."""
     if code == 0 or seconds >= STARTED_AFTER_SECONDS:
         return False
+    if windows:
+        return code != WINDOWS_CONTROL_C_EXIT
     return not (code < 0 or code > 128)
 
 
@@ -922,10 +990,8 @@ def main(argv: list[str] | None = None) -> int:
     # A Windows console or a pipe may not be able to encode "—" or "é"; a
     # message with a replaced character is better than a crash.
     for stream in (sys.stdout, sys.stderr):
-        try:
+        with contextlib.suppress(AttributeError, ValueError):
             stream.reconfigure(errors="replace")
-        except (AttributeError, ValueError):
-            pass
 
     warnings: list[str] = []
     prefs = load_preferences(warn=warnings.append)

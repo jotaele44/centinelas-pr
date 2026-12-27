@@ -1,0 +1,15 @@
+{
+  "item_id": "receipt-fixture-001",
+  "source_url": "https://example.invalid/centinelas/runtime-receipt/receipt-fixture-001",
+  "source_name": "Runtime receipt fixture",
+  "title": "Runtime receipt fixture: intake candidate for the identity round trip",
+  "body_text": "Synthetic intake candidate used only by the runtime receipt spec. It is not a real report.",
+  "published_at": "2026-12-01T10:00:00+00:00",
+  "captured_at": "2026-12-01T11:00:00+00:00",
+  "evidence_tier": "T2",
+  "labels": [
+    "ENVIRONMENTAL"
+  ],
+  "confidence": 0.8,
+  "classifier_reasoning": "Fixture: no classifier ran."
+}

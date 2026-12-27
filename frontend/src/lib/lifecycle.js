@@ -108,9 +108,16 @@ export const EVIDENCE_TIERS = {
   T4: "Medio, comentario, agregador, republicación o fuente secundaria no primaria.",
 };
 
-export function getConfidenceBand(score = 0) {
+// The top band is earned by score, but it may call itself T1 only when the record's
+// own evidence tier is T1: a high score on T2-T4 evidence is not a primary-document
+// confirmation, and a record with no tier has none recorded.
+export function getConfidenceBand(score = 0, evidenceTier) {
   const normalized = Number(score) || 0;
-  if (normalized >= 95) return { label: "T1 confirmado", tone: "strong", description: "Documento primario u oficial verificable." };
+  if (normalized >= 95) {
+    return evidenceTier === "T1"
+      ? { label: "T1 confirmado", tone: "strong", description: "Documento primario u oficial verificable." }
+      : { label: "Confianza máxima", tone: "strong", description: "Puntuación de 95 o más sin evidencia T1 registrada." };
+  }
   if (normalized >= 85) return { label: "Oficial preliminar", tone: "high", description: "Fuente oficial, pero aún pre-oficialización." };
   if (normalized >= 70) return { label: "Corroborado", tone: "medium", description: "Múltiples señales o medio confiable con fuente identificable." };
   if (normalized >= 50) return { label: "Monitor", tone: "watch", description: "Señal útil, pendiente de confirmación adicional." };

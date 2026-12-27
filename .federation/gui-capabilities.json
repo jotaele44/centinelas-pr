@@ -131,7 +131,8 @@
       "tests": {
         "contract": [
           "tests/test_gui_parity.py",
-          "frontend/src/lib/lifecycle.test.js"
+          "frontend/src/lib/lifecycle.test.js",
+          "frontend/src/components/ProgramTimeline.test.jsx"
         ],
         "e2e": [
           "frontend/tests/gui-parity.spec.mjs",
@@ -252,6 +253,8 @@
         "components": [
           "frontend/src/api/pipelineClient.js",
           "frontend/src/components/Header.jsx",
+          "frontend/src/components/water/WaterProvenance.jsx",
+          "frontend/src/lib/provenance.js",
           "frontend/src/pages/WaterDisruption.jsx"
         ],
         "discoverability": [
@@ -629,6 +632,33 @@
       }
     },
     {
+      "id": "offline-app-shell-v1",
+      "classification": "client_only",
+      "status": "active",
+      "requires_terminal": false,
+      "rationale": "Production build precaches only shipped assets; passive shell status in existing layout. Data and sync readiness remain independent. No server mutations cached or queued.",
+      "frontend": {
+        "files": [
+          "frontend/src/zip-design/AppShell.jsx",
+          "frontend/offline/offline-client.js"
+        ],
+        "routes": [
+          "/"
+        ],
+        "components": [
+          "frontend/src/zip-design/AppShell.jsx"
+        ],
+        "e2e_routes": [
+          "/"
+        ]
+      },
+      "tests": {
+        "e2e": [
+          "frontend/offline/test-offline.mjs"
+        ]
+      }
+    },
+    {
       "id": "workflow-installer-certification",
       "classification": "internal",
       "status": "active",
@@ -646,6 +676,21 @@
           "tests/test_gui_parity.py"
         ]
       }
+    },
+    {
+      "id": "runtime-receipt-comparator",
+      "classification": "internal",
+      "status": "active",
+      "requires_terminal": false,
+      "rationale": "CI-only check, rendered from thehub-pr/federation-templates/gui/check_runtime_receipt.py. gui-runtime-receipt.yml runs it after the runtime receipt spec and fails the build unless the fresh run matches the committed .federation/runtime-receipt.json check for check. It reads two receipt files and writes nothing; it has no operator-facing workflow.",
+      "candidate_ids": [
+        "analysis_module:scripts/check_runtime_receipt.py",
+        "analysis_symbol:scripts/check_runtime_receipt.py:ReceiptError",
+        "analysis_symbol:scripts/check_runtime_receipt.py:compare",
+        "analysis_symbol:scripts/check_runtime_receipt.py:load",
+        "analysis_symbol:scripts/check_runtime_receipt.py:main",
+        "cli_surface:scripts/check_runtime_receipt.py"
+      ]
     },
     {
       "id": "signal-ledger-intake-bounding",
@@ -780,9 +825,11 @@
           "desktop/setup.py:build_parser",
           "desktop/setup.py:candidate_node_dirs",
           "desktop/setup.py:choose_language",
+          "desktop/setup.py:clear_node_modules",
           "desktop/setup.py:explain_failure",
           "desktop/setup.py:fingerprint",
           "desktop/setup.py:git_is_usable",
+          "desktop/setup.py:install_frontend_packages",
           "desktop/setup.py:install_private_node",
           "desktop/setup.py:interactive",
           "desktop/setup.py:is_current",
@@ -810,6 +857,34 @@
           "desktop/setup.py:wait_for_retry",
           "desktop/setup.py:without_git",
           "desktop/setup.py:write_marker"
+        ]
+      }
+    },
+    {
+      "id": "pr-grid-v2-cell-profile-api",
+      "classification": "internal",
+      "status": "active",
+      "requires_terminal": false,
+      "rationale": "Read-only, receipt-verified PR Grid V2 Cell_Profile access and immutable grid-identity exposure. It is an internal federation/spatial contract surface, not a separate operator GUI. Canonical cross-domain cell handoff remains TheHub; geometry remains Spiderweb-only.",
+      "backend": {
+        "files": [
+          "server/backend/grid_v2_api.py"
+        ],
+        "endpoints": [
+          "GET /identity/{level}",
+          "GET /profile/{level}/{cell_id}"
+        ],
+        "symbols": [
+          "server/backend/grid_v2_api.py:cell_profile",
+          "server/backend/grid_v2_api.py:grid_identity_response"
+        ]
+      },
+      "tests": {
+        "backend": [
+          "tests/test_pr_grid_v2_api.py"
+        ],
+        "contract": [
+          "tests/test_gui_parity.py"
         ]
       }
     }

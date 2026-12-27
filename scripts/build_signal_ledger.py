@@ -27,7 +27,7 @@ a Puerto Rico pre-officialization ledger, and both report what they dropped:
     ledger is exported with jurisdiction PR, so their items are kept only when
     the title or body names Puerto Rico (`PR_TERMS`). Every other source is
     Puerto Rico scoped by construction and is never filtered on vocabulary.
-  * Age. Items published more than `--max-age-days` ago (default 90) are not
+  * Age. Items published more than `--max-age-days` ago (default 180) are not
     emerging signals. Items dated in the FUTURE are kept: the ASG and OGPe
     listings date an entry by its bid opening or hearing, which is exactly the
     pending event this ledger exists to surface.
@@ -38,7 +38,10 @@ A dropped item is a ledger-scope decision, not evidence that nothing happened;
 
 Mapping (ClassifiedItem -> signal.schema.json):
   signal_id        CENT-SIG-<item_id>
-  matter_id        CENT-MAT-<item_id>          (1:1 item->matter at this stage)
+  matter_id        CENT-MAT-<hash of an official identifier> when the title or
+                   summary carries one (ASG bid, OGPe case, JP resolution,
+                   NPDES permit), shared by every signal with that identifier;
+                   otherwise CENT-MAT-<item_id> (one matter per signal)
   signal_type      <primary label, lowercased>_signal
   beat             <primary label, lowercased>
   signal_stage     rfp_open / officialization_pending when classify/enrich.py
@@ -65,6 +68,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -82,7 +86,7 @@ from centinelas.ingest.web import poll_scrape_sources  # noqa: E402
 from centinelas.models import ClassifiedItem  # noqa: E402
 
 DEFAULT_OUT = REPO_ROOT / "data" / "signals" / "live_signals.jsonl"
-DEFAULT_MAX_AGE_DAYS = 90
+DEFAULT_MAX_AGE_DAYS = 180
 
 # Accent-folded, lower-case substrings that tie an item from a `scope: global`
 # feed to Puerto Rico. Deliberately short: municipality names such as "San Juan"
@@ -137,6 +141,42 @@ def _listing_agencies(source_name: str, title: str) -> list[str]:
     return [agency] if agency else []
 
 
+# Official identifiers that name one public matter across signals and refreshes.
+# Matters are grouped ONLY on these: the operating contract forbids identity
+# from name similarity, proximity or counts. Each pattern is anchored on a
+# format the issuing body uses, and the kind is part of the key, so an ASG bid
+# and an NPDES permit can never collide.
+_MATTER_IDENTIFIERS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    # ASG bid / RFP number; a revision suffix (-R1) is the same procurement.
+    ("asg_bid", re.compile(r"\b(\d{2}J-\d{4,6})(?:-R\d+)?\b")),
+    # OGPe case number, e.g. 2020-348910-CUB-012822.
+    ("ogpe_case", re.compile(r"\b(\d{4}-\d{5,7}-[A-Z]{2,5}-\d{5,7})\b")),
+    # Junta de Planificación case / resolution, e.g. JPE-2020-073, JPI-13-02-2026,
+    # JP-ZIT-17-72, JP-C-70-66-65-69.
+    ("jp_case", re.compile(r"\b(JP[A-Z]?(?:-[A-Z0-9]+){2,})\b")),
+    # NPDES permit number for Puerto Rico facilities.
+    ("npdes_permit", re.compile(r"\b(PR\d{7})\b")),
+)
+
+
+def _matter_key(title: str, summary: str = "") -> str | None:
+    """The first official identifier in the title (then summary), as ``kind:value``."""
+    for text in (title or "", summary or ""):
+        for kind, pattern in _MATTER_IDENTIFIERS:
+            match = pattern.search(text)
+            if match:
+                return f"{kind}:{match.group(1).upper()}"
+    return None
+
+
+def _matter_id_for(item_id: str, title: str, summary: str = "") -> str:
+    key = _matter_key(title, summary)
+    if key is None:
+        return f"CENT-MAT-{item_id}"
+    digest = hashlib.sha256(key.encode("utf-8")).hexdigest()[:16]
+    return f"CENT-MAT-{digest}"
+
+
 # classify/enrich.py stage vocabulary -> schemas/signal.schema.json enum. An
 # announced award is not yet an official record, so it is "pending
 # officialization", never a finalized stage.
@@ -185,7 +225,7 @@ def item_to_signal(item: ClassifiedItem, source_ids: dict[str, str]) -> dict:
     primary = item.labels[0].value.lower() if item.labels else "unclassified"
     return {
         "signal_id": f"CENT-SIG-{item.item_id}",
-        "matter_id": f"CENT-MAT-{item.item_id}",
+        "matter_id": _matter_id_for(item.item_id, item.title, item.body_text or ""),
         "signal_type": f"{primary}_signal",
         "title": item.title,
         "summary": (item.body_text or "")[:500],
