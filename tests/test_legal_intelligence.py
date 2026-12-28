@@ -88,3 +88,66 @@ def test_schema_does_not_change_existing_signal_or_federation_streams():
     exported = json.loads((ROOT / "schemas/federation_export_manifest.schema.json").read_text())
     assert "signal_id" in signal["required"] and "matter_id" in signal["required"]
     assert "legal_intelligence" not in exported["properties"]["files"]["items"]["properties"]["stream"]["enum"]
+
+
+def test_invalid_retrieval_datetime_fails_format_validation():
+    row = copy.deepcopy(BASE)
+    row["source"]["retrieved_at"] = "2026-99-99"
+    with pytest.raises(ValidationError):
+        validate_candidate(row, SCHEMA)
+
+
+@pytest.mark.parametrize("validity", ["unknown", "proposed", "repealed"])
+def test_ineffective_statute_cannot_acquire_independent_review(validity):
+    row = copy.deepcopy(BASE)
+    row["review_state"] = "independently_reviewed"
+    row["source"]["original_bytes_verified"] = True
+    row["legal_reference"].update({
+        "effective_date_checked_at": "2026-12-28T12:00:00Z",
+        "amendment_reviewed": True,
+        "controlling_authority_reviewed": True,
+    })
+    row["qualification"].update({
+        "source_authenticity": "verified",
+        "statutory_validity": validity,
+        "applicability": "applicable",
+        "interpretation": "independently_reviewed",
+    })
+    row["review_receipt"] = {
+        "reviewer_id": "synthetic-independent-reviewer",
+        "reviewed_at": "2026-12-28T12:00:00Z",
+        "source_authenticity_verified": True,
+        "effective_text_verified": True,
+        "amendments_checked": True,
+        "jurisdiction_checked": True,
+        "material_case_law_checked": True,
+        "standing_checked": True,
+        "enforcement_approved": False,
+    }
+    with pytest.raises(ValueError, match="independent review"):
+        validate_candidate(row, SCHEMA)
+
+
+def test_verified_actor_authority_without_pathway_rejected():
+    row = copy.deepcopy(BASE)
+    row["qualification"]["implementation_authority"] = "verified"
+    with pytest.raises(ValueError, match="actor pathways"):
+        validate_candidate(row, SCHEMA)
+
+
+def test_mandatory_actor_duty_with_only_unreviewed_path_rejected():
+    row = copy.deepcopy(BASE)
+    row["qualification"]["duty_type"] = "mandatory"
+    row["pathways"] = [{
+        "actor_level": "agency",
+        "initiator": "synthetic initiator",
+        "decision_maker": "synthetic decision maker",
+        "executor": "synthetic executor",
+        "duty_character": "mandatory",
+        "standing": "unknown",
+        "forum": "synthetic forum",
+        "authority_provision": "synthetic-1",
+        "claim_state": "research_candidate",
+    }]
+    with pytest.raises(ValueError, match="mandatory duty"):
+        validate_candidate(row, SCHEMA)
