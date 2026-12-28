@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 
 SCHEMA_VERSION = "0.1.0"
 
@@ -19,7 +19,7 @@ def validate_candidate(record: dict[str, Any], schema: dict[str, Any]) -> None:
     This does not adjudicate the truth of documents or grant any legal power.
     """
     Draft202012Validator.check_schema(schema)
-    Draft202012Validator(schema, format_checker=None).validate(record)
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(record)
 
     source = record["source"]
     citation = record["citation"]
@@ -35,6 +35,7 @@ def validate_candidate(record: dict[str, Any], schema: dict[str, Any]) -> None:
         and receipt is not None
         and source.get("original_bytes_verified") is True
         and qualification["source_authenticity"] == "verified"
+        and qualification["statutory_validity"] in {"effective", "amended"}
         and reference.get("effective_date_checked_at") is not None
         and reference.get("amendment_reviewed") is True
         and reference.get("controlling_authority_reviewed") is True
@@ -44,11 +45,19 @@ def validate_candidate(record: dict[str, Any], schema: dict[str, Any]) -> None:
     if record["review_state"] == "independently_reviewed" and not review_complete:
         raise ValueError("independent review requires authoritative source qualification")
 
-    if qualification["implementation_authority"] == "verified" and not review_complete:
-        raise ValueError("verified implementation authority requires independent review")
+    if qualification["implementation_authority"] == "verified":
+        if not review_complete or not record["pathways"]:
+            raise ValueError("verified implementation authority requires reviewed actor pathways")
+        if not any(p["claim_state"] == "independently_reviewed" for p in record["pathways"]):
+            raise ValueError("verified implementation authority needs a reviewed actor pathway")
 
-    if qualification["duty_type"] == "mandatory" and not review_complete:
-        raise ValueError("mandatory duty requires independent review")
+    if qualification["duty_type"] == "mandatory":
+        if not review_complete or not any(
+            p["claim_state"] == "independently_reviewed"
+            and p["duty_character"] == "mandatory"
+            for p in record["pathways"]
+        ):
+            raise ValueError("mandatory duty requires reviewed statutory and actor basis")
 
     if qualification["enforcement_route"] == "qualified":
         if not (review_complete and receipt["enforcement_approved"]):
