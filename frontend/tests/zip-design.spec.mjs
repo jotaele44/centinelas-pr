@@ -35,3 +35,44 @@ test('language and theme use the existing persistent preferences', async ({page}
  await page.reload();await expect(page.locator('.zip-surface')).toBeVisible();
  expect(await page.evaluate(()=>localStorage.getItem('centinelas_lang'))).toBe(lang);
 });
+
+// Glass sidebar: closed by default on a phone, open by default on a desktop, fully hidden when closed.
+test('phone sidebar is a closed overlay that opens, shows glass and closes again', async ({page}) => {
+ await page.setViewportSize({width: 390, height: 844});
+ await page.goto('/'); await expect(page.locator('.zip-surface')).toBeVisible();
+ const panel = page.getByRole('complementary');
+ await expect(panel).toHaveCount(0);
+ await page.getByRole('button', {name: /Open navigation|Abrir navegación/}).click();
+ await expect(panel).toBeVisible();
+ const glass = await panel.evaluate(el => { const s = getComputedStyle(el); return {blur: s.backdropFilter || s.webkitBackdropFilter, width: el.getBoundingClientRect().width}; });
+ expect(glass.blur).toContain('blur');
+ expect(glass.width).toBe(390);
+ await panel.getByRole('button', {name: /Close navigation|Cerrar navegación/}).click();
+ await expect(panel).toHaveCount(0);
+ await page.getByRole('button', {name: /Open navigation|Abrir navegación/}).click();
+ await page.keyboard.press('Escape');
+ await expect(panel).toHaveCount(0);
+ await page.getByRole('button', {name: /Open navigation|Abrir navegación/}).click();
+ await panel.getByRole('link', {name: /Signals|Señales/}).click();
+ await expect(panel).toHaveCount(0);
+ expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});
+test('desktop sidebar is open by default, hides fully, and keeps its opacity setting', async ({page}) => {
+ await page.setViewportSize({width: 1440, height: 900});
+ await page.goto('/'); await expect(page.locator('.zip-surface')).toBeVisible();
+ const panel = page.getByRole('complementary');
+ await expect(panel).toBeVisible();
+ await page.getByRole('button', {name: /Sidebar settings|Ajustes de la barra lateral/}).click();
+ const slider = page.getByRole('slider');
+ await slider.fill('50');
+ expect(await page.locator('.zip-surface').evaluate(el => el.style.getPropertyValue('--zip-sidebar-opacity'))).toBe('0.5');
+ await page.keyboard.press('Escape');
+ await page.getByRole('button', {name: /Close navigation|Cerrar navegación/}).first().click();
+ await expect(panel).toHaveCount(0);
+ await expect.poll(() => page.evaluate(() => document.querySelector('aside').getBoundingClientRect().right)).toBeLessThanOrEqual(0);
+ await page.reload(); await expect(page.locator('.zip-surface')).toBeVisible();
+ await expect(page.getByRole('complementary')).toHaveCount(0);
+ const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('fd-sidebar:centinelas-pr')));
+ expect(saved).toEqual({desktopOpen: false, opacity: 0.5});
+ expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});

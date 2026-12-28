@@ -131,7 +131,8 @@
       "tests": {
         "contract": [
           "tests/test_gui_parity.py",
-          "frontend/src/lib/lifecycle.test.js"
+          "frontend/src/lib/lifecycle.test.js",
+          "frontend/src/components/ProgramTimeline.test.jsx"
         ],
         "e2e": [
           "frontend/tests/gui-parity.spec.mjs",
