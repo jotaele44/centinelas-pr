@@ -93,7 +93,7 @@ def test_schema_does_not_change_existing_signal_or_federation_streams():
 def test_invalid_retrieval_datetime_fails_format_validation():
     row = copy.deepcopy(BASE)
     row["source"]["retrieved_at"] = "2026-99-99"
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValueError, match="not a valid datetime"):
         validate_candidate(row, SCHEMA)
 
 
@@ -150,4 +150,11 @@ def test_mandatory_actor_duty_with_only_unreviewed_path_rejected():
         "claim_state": "research_candidate",
     }]
     with pytest.raises(ValueError, match="mandatory duty"):
+        validate_candidate(row, SCHEMA)
+
+
+def test_unzoned_retrieval_timestamp_rejected():
+    row = copy.deepcopy(BASE)
+    row["source"]["retrieved_at"] = "2026-12-28T12:00:00"
+    with pytest.raises(ValueError, match="requires a timezone"):
         validate_candidate(row, SCHEMA)
