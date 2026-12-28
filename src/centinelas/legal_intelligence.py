@@ -6,6 +6,7 @@ tiers, source registries, FOIA routing, federation streams, or government permis
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -20,6 +21,26 @@ def validate_candidate(record: dict[str, Any], schema: dict[str, Any]) -> None:
     """
     Draft202012Validator.check_schema(schema)
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(record)
+
+    # JSON Schema format checks can silently become no-ops when optional
+    # rfc3339-validator extras are absent. Enforce actual aware timestamps.
+    timestamp_paths = (
+        ("source.retrieved_at", record["source"]["retrieved_at"]),
+        ("legal_reference.effective_date_checked_at",
+         record["legal_reference"].get("effective_date_checked_at")),
+        ("review_receipt.reviewed_at",
+         record.get("review_receipt", {}).get("reviewed_at")
+         if record.get("review_receipt") is not None else None),
+    )
+    for label, value in timestamp_paths:
+        if value is None:
+            continue
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise ValueError(f"{label} is not a valid datetime") from exc
+        if parsed.tzinfo is None or parsed.utcoffset() is None:
+            raise ValueError(f"{label} requires a timezone offset")
 
     source = record["source"]
     citation = record["citation"]
