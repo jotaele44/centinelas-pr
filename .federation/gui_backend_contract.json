@@ -1,7 +1,7 @@
 {
   "schema_version": "federation.gui-backend-contract/1.0",
   "repository": "Jotaele44/centinelas-pr",
-  "source_commit": "337e83301b196f4419929491e842fc0286349d10",
+  "source_commit": "5738d391a9d00c1168ef917e528d57bff461937a",
   "policy": {
     "require_zero_material_residue": true,
     "dimensions": [
@@ -195,9 +195,9 @@
       ]
     },
     {
-      "pattern": "^frontend/src/pages/Entities\\.jsx:63:\u00b7$",
+      "pattern": "^frontend/src/pages/Entities\\.jsx:63:·$",
       "classification": "INTERNAL_NAVIGATION",
-      "rationale": "Entity card links to /entidad/<slug>, the App.jsx /entidad/:slug route. The scanner reads a '\u00b7' fragment as the label; the link's text is the entity name and type.",
+      "rationale": "Entity card links to /entidad/<slug>, the App.jsx /entidad/:slug route. The scanner reads a '·' fragment as the label; the link's text is the entity name and type.",
       "evidence": [
         "frontend/src/pages/Entities.jsx:63",
         "frontend/src/App.jsx:47"

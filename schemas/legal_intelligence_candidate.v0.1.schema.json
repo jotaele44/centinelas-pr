@@ -1,0 +1,419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prii.local/schemas/centinelas/legal-intelligence-candidate-v0.1.json",
+  "title": "Centinelas internal legal intelligence candidate v0.1",
+  "description": "Internal evidence-bound research projection linked to existing Signal/Matter. Not a legal ruling, public advice endpoint, federation export stream, or authority grant.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "matter_id",
+    "source",
+    "citation",
+    "legal_reference",
+    "qualification",
+    "pathways",
+    "review_state"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "matter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signal_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "retrieved_at",
+        "document_identity",
+        "sha256"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "document_identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "original_bytes_verified": {
+          "type": "boolean",
+          "default": false
+        },
+        "legacy_evidence_tier": {
+          "enum": [
+            "T1",
+            "T2",
+            "T3",
+            "T4",
+            null
+          ]
+        }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_identity",
+        "locator",
+        "quoted_text"
+      ],
+      "properties": {
+        "document_identity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quoted_text": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "legal_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jurisdiction",
+        "instrument_id",
+        "provision_id",
+        "effective_date_checked_at"
+      ],
+      "properties": {
+        "jurisdiction": {
+          "enum": [
+            "PR",
+            "US",
+            "MUNICIPAL",
+            "OTHER"
+          ]
+        },
+        "instrument_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provision_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "effective_date_checked_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "amendment_reviewed": {
+          "type": "boolean",
+          "default": false
+        },
+        "controlling_authority_reviewed": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "qualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_authenticity",
+        "statutory_validity",
+        "applicability",
+        "interpretation",
+        "implementation_authority",
+        "duty_type",
+        "enforcement_route",
+        "economic_feasibility",
+        "environmental_outcome",
+        "implementation",
+        "public_benefit"
+      ],
+      "properties": {
+        "source_authenticity": {
+          "enum": [
+            "unverified",
+            "verified",
+            "disputed"
+          ]
+        },
+        "statutory_validity": {
+          "enum": [
+            "unknown",
+            "proposed",
+            "effective",
+            "amended",
+            "repealed"
+          ]
+        },
+        "applicability": {
+          "enum": [
+            "unknown",
+            "applicable",
+            "conditional",
+            "inapplicable"
+          ]
+        },
+        "interpretation": {
+          "enum": [
+            "unreviewed",
+            "preliminary",
+            "disputed",
+            "independently_reviewed"
+          ]
+        },
+        "implementation_authority": {
+          "enum": [
+            "unknown",
+            "identified",
+            "conditional",
+            "verified"
+          ]
+        },
+        "duty_type": {
+          "enum": [
+            "unknown",
+            "discretionary",
+            "mandatory",
+            "conditional"
+          ]
+        },
+        "enforcement_route": {
+          "enum": [
+            "unknown",
+            "potential",
+            "qualified",
+            "unavailable"
+          ]
+        },
+        "economic_feasibility": {
+          "enum": [
+            "unassessed",
+            "theoretical",
+            "modeled",
+            "demonstrated"
+          ]
+        },
+        "environmental_outcome": {
+          "enum": [
+            "unassessed",
+            "beneficial",
+            "neutral",
+            "adverse",
+            "mixed"
+          ]
+        },
+        "implementation": {
+          "enum": [
+            "proposed",
+            "authorized",
+            "underway",
+            "completed"
+          ]
+        },
+        "public_benefit": {
+          "enum": [
+            "unmeasured",
+            "projected",
+            "observed",
+            "independently_verified"
+          ]
+        }
+      }
+    },
+    "pathways": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "actor_level",
+          "initiator",
+          "decision_maker",
+          "executor",
+          "duty_character",
+          "standing",
+          "forum",
+          "authority_provision",
+          "claim_state"
+        ],
+        "properties": {
+          "actor_level": {
+            "enum": [
+              "civilian",
+              "collective",
+              "private_cooperative",
+              "municipal",
+              "agency",
+              "regulator",
+              "legislature",
+              "governor_executive",
+              "fiscal_oversight",
+              "judiciary",
+              "federal_agency",
+              "congress",
+              "federal_executive"
+            ]
+          },
+          "initiator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision_maker": {
+            "type": "string",
+            "minLength": 1
+          },
+          "executor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "duty_character": {
+            "enum": [
+              "unknown",
+              "discretionary",
+              "mandatory",
+              "conditional"
+            ]
+          },
+          "standing": {
+            "enum": [
+              "unknown",
+              "not_required",
+              "conditional",
+              "verified",
+              "unavailable"
+            ]
+          },
+          "forum": {
+            "type": "string",
+            "minLength": 1
+          },
+          "authority_provision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claim_state": {
+            "enum": [
+              "research_candidate",
+              "independently_reviewed"
+            ]
+          },
+          "exhaustion_status": {
+            "enum": [
+              "unknown",
+              "not_required",
+              "required",
+              "satisfied",
+              "exception_reviewed"
+            ]
+          },
+          "deadline_source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "review_state": {
+      "enum": [
+        "unreviewed",
+        "needs_source",
+        "needs_jurisdiction",
+        "needs_legal_review",
+        "independently_reviewed"
+      ]
+    },
+    "review_receipt": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "reviewer_id",
+        "reviewed_at",
+        "source_authenticity_verified",
+        "effective_text_verified",
+        "amendments_checked",
+        "jurisdiction_checked",
+        "material_case_law_checked",
+        "standing_checked",
+        "enforcement_approved"
+      ],
+      "properties": {
+        "reviewer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_authenticity_verified": {
+          "const": true
+        },
+        "effective_text_verified": {
+          "const": true
+        },
+        "amendments_checked": {
+          "const": true
+        },
+        "jurisdiction_checked": {
+          "const": true
+        },
+        "material_case_law_checked": {
+          "const": true
+        },
+        "standing_checked": {
+          "const": true
+        },
+        "enforcement_approved": {
+          "type": "boolean"
+        }
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
