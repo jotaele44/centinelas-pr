@@ -99,7 +99,10 @@ def _persist_dispatch_record(record: DispatchRecord) -> None:
 def dispatch(item: ClassifiedItem, dry_run: bool = False) -> DispatchRecord:
     """
     Write item payloads to each target repo's intake/ folder.
-    Always writes to thehub-pr. Returns a DispatchRecord.
+
+    An item below the route minimum confidence is skipped: nothing is written,
+    to thehub-pr or anywhere else, and the returned DispatchRecord has status
+    "skipped". Every item that is routed also goes to thehub-pr.
     """
     threshold = _route_min_confidence()
     if item.confidence < threshold:

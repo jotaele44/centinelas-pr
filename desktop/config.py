@@ -126,7 +126,7 @@ LAUNCHPAD = {
     "tagline": "Early signals, routed to the federation",
     "summary": (
         "Centinelas watches public sources (RSS feeds, the Federal Register "
-        "and selected web pages), sorts what it finds into six domains, and "
+        "and selected web pages), sorts what it finds into seven domains, and "
         "routes or hands off the signals to the federation's other producers. "
         "It also runs the water-service disruption watch in shadow mode."
     ),

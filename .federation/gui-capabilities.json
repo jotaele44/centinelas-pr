@@ -174,7 +174,8 @@
           "frontend/src/api/pipelineClient.js",
           "frontend/src/pages/Pipeline.jsx",
           "frontend/src/pages/PipelineItemDetail.jsx",
-          "frontend/src/pages/Handoff.jsx"
+          "frontend/src/pages/Handoff.jsx",
+          "frontend/src/components/pipeline/DomainBadge.jsx"
         ],
         "discoverability": [
           "frontend/src/pages/Pipeline.jsx",

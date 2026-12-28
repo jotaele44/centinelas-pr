@@ -17,12 +17,12 @@
   "spatial_generation": "federation-spatial-index/1",
   "spatial_note": "Compatible with federation spatial binding v0.2. While Spiderweb's transform is PROVISIONAL, this repository forbids exact Cell_ID ground claims and preserves full content-addressed uncertainty Cell_Set membership; identity remains CANDIDATE_NOT_IDENTITY.",
   "drift_reconciliation": {
-    "cause": "ledger age window widened (centinelas-pr issue #239): federation.json intake_doctrine text",
-    "cause_change": "intake_doctrine now says items published more than 180 days ago are dropped (was 90); the rest of the doctrine is unchanged",
-    "reviewed_at": "2026-12-04",
-    "reviewed_head": "257b3ecbff0a0ef043937b871ca68a87d65df113",
+    "cause": "domain count corrected (federation coherence audit, thehub-pr register row C-022): federation.json source_truth.role_note and federation_readiness_gate.resolved_conditions text",
+    "cause_change": "source_truth.role_note and one federation_readiness_gate.resolved_conditions entry now say the intake engine routes across seven domains (was six), matching the DomainLabel enum; nothing else in the manifest changed",
+    "reviewed_at": "2026-12-20",
+    "reviewed_head": "250358b796ceb9262d7646a12b275d7dc284cfb7",
     "finding": "COMPATIBLE",
-    "rationale": "descriptive manifest text only; hub_callable_commands, export_canonical, canonical_outputs, export contract schemas and generation federation-spatial-index/1 unchanged; rows still validate against signal.schema.json; all attested contracts remain valid"
+    "rationale": "descriptive manifest text only; ready_for_hub_live_execution and every other gate value, hub_callable_commands, export_canonical, canonical_outputs, export contract schemas and generation federation-spatial-index/1 unchanged; all attested contracts remain valid"
   },
   "spatial_binding_v0_2": {
     "authority_commit": "bb8463c8d8cf4b54486674ee9b665ce3d2502e8b",

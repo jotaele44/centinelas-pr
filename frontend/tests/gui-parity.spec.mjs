@@ -153,3 +153,47 @@ test("mobile timeline phase filter exposes keyboard-selected state", async ({ pa
   await expect(timeline.getByRole("button", { pressed: true })).toHaveCount(1);
   await expect(timeline.getByText("No timeline items match this filter.")).toBeHidden();
 });
+
+test("pipeline Safety/Compliance filter requests that domain and shows its badge", async ({ page }) => {
+  const itemRequests = [];
+  await page.route(/\/status(?:\?.*)?$/, (route) =>
+    route.fulfill({ json: { items: 1 } }),
+  );
+  await page.route(/\/items(?:\?.*)?$/, (route) => {
+    const url = new URL(route.request().url());
+    itemRequests.push(url.searchParams.get("domain"));
+    const filtered = url.searchParams.get("domain") === "SAFETY_COMPLIANCE";
+    return route.fulfill({
+      json: filtered
+        ? [
+            {
+              item_id: "safety-compliance-item",
+              title: "Boil-water advisory compliance notice",
+              source_name: "fixture-source",
+              labels: ["SAFETY_COMPLIANCE"],
+              confidence: 0.9,
+              evidence_tier: "T1",
+              dispatch: [],
+            },
+          ]
+        : [],
+    });
+  });
+
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.locator('a[href="/pipeline"]').first().click();
+  await expect(page).toHaveURL(/\/pipeline\/?$/);
+
+  const filter = page.getByRole("button", { name: "Safety/Compliance", exact: true });
+  await expect(filter).toBeVisible();
+  await filter.click();
+  await expect(filter).toHaveClass(/bg-primary\/10/);
+
+  const card = page.locator('a[href="/pipeline/safety-compliance-item"]');
+  await expect(card).toBeVisible();
+  await expect(card.getByText("Safety/Compliance", { exact: true })).toHaveAttribute(
+    "title",
+    "Routes to aguayluz-pr",
+  );
+  expect(itemRequests).toContain("SAFETY_COMPLIANCE");
+});

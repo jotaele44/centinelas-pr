@@ -11,6 +11,7 @@ export const DOMAIN_META = {
   GEO_GEOLOGY: { label: "Geo/Geology", repo: "spiderweb-pr", tone: "border-amber-700/30 bg-amber-700/10 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300" },
   ANOMALOUS: { label: "Anomalous", repo: "ovnis-pr", tone: "border-violet-600/30 bg-violet-600/10 text-violet-800 dark:border-violet-500/40 dark:bg-violet-500/15 dark:text-violet-300" },
   MILITARY_AEROSPACE: { label: "Military/Aerospace", repo: "skywatcher-pr", tone: "border-sky-700/30 bg-sky-700/10 text-sky-900 dark:border-sky-500/40 dark:bg-sky-500/15 dark:text-sky-300" },
+  SAFETY_COMPLIANCE: { label: "Safety/Compliance", repo: "aguayluz-pr", tone: "border-orange-700/30 bg-orange-700/10 text-orange-900 dark:border-orange-500/40 dark:bg-orange-500/15 dark:text-orange-300" },
   UNCLASSIFIED: { label: "Unclassified", repo: null, tone: "border-slate-500/30 bg-slate-500/10 text-slate-700 dark:border-slate-400/40 dark:bg-slate-400/15 dark:text-slate-300" },
 };
 
@@ -21,6 +22,7 @@ export const ALL_DOMAINS = [
   "GEO_GEOLOGY",
   "ANOMALOUS",
   "MILITARY_AEROSPACE",
+  "SAFETY_COMPLIANCE",
   "UNCLASSIFIED",
 ];
 
