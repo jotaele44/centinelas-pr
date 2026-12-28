@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1.0",
+  "record_id": "candidate-001",
+  "matter_id": "matter-001",
+  "signal_id": "signal-001",
+  "source": {
+    "source_id": "CENT-SRC-LEGIS-CAL",
+    "retrieved_at": "2026-12-28T12:00:00Z",
+    "document_identity": "hypothetical-document-001",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "original_bytes_verified": false,
+    "legacy_evidence_tier": "T1"
+  },
+  "citation": {
+    "document_identity": "hypothetical-document-001",
+    "locator": "section 1",
+    "quoted_text": "Synthetic fixture. No authority asserted."
+  },
+  "legal_reference": {
+    "jurisdiction": "PR",
+    "instrument_id": "synthetic-act",
+    "provision_id": "synthetic-1",
+    "effective_date_checked_at": null,
+    "amendment_reviewed": false,
+    "controlling_authority_reviewed": false
+  },
+  "qualification": {
+    "source_authenticity": "unverified",
+    "statutory_validity": "unknown",
+    "applicability": "unknown",
+    "interpretation": "unreviewed",
+    "implementation_authority": "unknown",
+    "duty_type": "unknown",
+    "enforcement_route": "unknown",
+    "economic_feasibility": "unassessed",
+    "environmental_outcome": "unassessed",
+    "implementation": "proposed",
+    "public_benefit": "unmeasured"
+  },
+  "pathways": [],
+  "review_state": "unreviewed",
+  "review_receipt": null,
+  "exclusions": [
+    "fixture_only"
+  ]
+}
