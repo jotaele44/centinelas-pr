@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import { useTheme } from "@/lib/ThemeContext";
 import { useLanguage } from "@/lib/LanguageContext";
+import { permitHomeEntry } from "@/lib/homeEntryGuard";
+import brandMark from "@/assets/icon-64.png?inline";
 import styles from "./AppShell.module.css";
 import { SIDEBAR_OPACITY, useGlassSidebar } from "./useGlassSidebar";
 
@@ -135,10 +137,20 @@ export const AppShell = ({ children }) => {
         {...sidebar.swipe}
       >
         {/* No aria-label: the link's name is its visible text, so speech control
-            ("click Centinelas") matches what is on screen. */}
-        <Link to="/" className={styles.brand} onClick={navigate}>
+            ("click Centinelas") matches what is on screen. The Home entry permit
+            is required for an explicit return; the mobile sidebar closes on
+            navigation like every other link. */}
+        <Link
+          to="/"
+          onClick={() => {
+            permitHomeEntry();
+            navigate();
+          }}
+          className={styles.brand}
+          title={t("Centinelas Home", "Inicio de Centinelas")}
+        >
           <div className={styles.brandMark} aria-hidden="true">
-            <RadioTower size={18} />
+            <img src={brandMark} alt="" width="32" height="32" />
           </div>
           <div>
             <div className={styles.brandName}>CENTINELAS</div>

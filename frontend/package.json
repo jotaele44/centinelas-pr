@@ -10,6 +10,7 @@
     "lint:fix": "eslint . --fix",
     "preview": "vite preview",
     "test": "vitest run",
+    "posttest": "node --test tests/*.node.mjs",
     "test:gui-parity": "playwright test -c gui-parity.playwright.config.mjs",
     "test:desktop-launchpad": "playwright test -c desktop-launchpad.playwright.config.mjs",
     "test:watch": "vitest",
