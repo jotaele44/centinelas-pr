@@ -6,7 +6,11 @@ const layout=readFileSync(new URL('../src/components/Layout.jsx',import.meta.url
 test('active AppShell brand link uses the existing one-shot Home entry permit and keeps its visible text as the name',()=>{
  assert.match(layout,/<AppShell>/);
  assert.match(shell,/import \{ permitHomeEntry \} from "@\/lib\/homeEntryGuard"/);
- assert.match(shell,/<Link to="\/" onClick=\{permitHomeEntry\}[^>]*title=\{t\("Centinelas Home", "Inicio de Centinelas"\)\}/);
+ const brand=shell.match(/<Link\s+to="\/"[\s\S]*?className=\{styles\.brand\}[\s\S]*?\n {8}>/)?.[0]??'';
+ assert.match(brand,/permitHomeEntry\(\);/);
+ assert.match(brand,/navigate\(\);/);
+ assert.match(brand,/title=\{t\("Centinelas Home", "Inicio de Centinelas"\)\}/);
+ assert.doesNotMatch(brand,/aria-label/);
  assert.doesNotMatch(shell,/className=\{styles\.brand\}[^>]*aria-label/);
 });
 test('the existing application icon becomes the accessible Home link artwork',()=>{
