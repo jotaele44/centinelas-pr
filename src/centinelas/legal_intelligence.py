@@ -72,16 +72,18 @@ def validate_candidate(record: dict[str, Any], schema: dict[str, Any]) -> None:
         if not any(p["claim_state"] == "independently_reviewed" for p in record["pathways"]):
             raise ValueError("verified implementation authority needs a reviewed actor pathway")
 
-    if qualification["duty_type"] == "mandatory":
-        if not review_complete or not any(
+    if qualification["duty_type"] == "mandatory" and (
+        not review_complete
+        or not any(
             p["claim_state"] == "independently_reviewed"
             and p["duty_character"] == "mandatory"
             for p in record["pathways"]
-        ):
-            raise ValueError("mandatory duty requires reviewed statutory and actor basis")
+        )
+    ):
+        raise ValueError("mandatory duty requires reviewed statutory and actor basis")
 
     if qualification["enforcement_route"] == "qualified":
-        if not (review_complete and receipt["enforcement_approved"]):
+        if not (review_complete and receipt is not None and receipt["enforcement_approved"]):
             raise ValueError("enforcement qualification requires approved review receipt")
         if not record["pathways"]:
             raise ValueError("qualified enforcement requires an identified actor pathway")
