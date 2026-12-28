@@ -888,6 +888,26 @@
           "tests/test_gui_parity.py"
         ]
       }
+    },
+    {
+      "id": "cent-mission-001-legal-qualification-internal",
+      "classification": "internal",
+      "status": "active",
+      "requires_terminal": false,
+      "rationale": "Internal, read-only candidate record validator for proposed legislative and institutional authority research. It does not run ingestion, publish claims, issue advice, route producer exports, perform legal filings, mutate institutional state or expose any API or user interaction. Tests prove invalid and unsupported promotions fail closed. A human-facing opportunity workflow requires a separately reviewed backend-to-GUI capability and E2E evidence before activation.",
+      "analysis": {
+        "files": [
+          "src/centinelas/legal_intelligence.py"
+        ],
+        "symbols": [
+          "src/centinelas/legal_intelligence.py:validate_candidate"
+        ]
+      },
+      "tests": {
+        "contract": [
+          "tests/test_legal_intelligence.py"
+        ]
+      }
     }
   ],
   "exceptions": []
